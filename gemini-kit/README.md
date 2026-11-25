@@ -65,7 +65,8 @@ n'apparaît dans `git status`, rien n'est commité.
 - Aucun droit administrateur : tout est écrit dans ton profil et dans tes repos.
 
 ### Étapes
-1. Transfère `gemini-kit.zip` sur le poste (clé, partage, mail), décompresse-le **hors** des repos
+1. Récupère le kit (sur GitHub : **Code → Download ZIP**), copie le ZIP sur le poste (clé, partage, mail),
+   décompresse-le **hors** des repos
    (ex. `C:\outils\gemini-kit`), ouvre un terminal dans ce dossier.
 2. **Socle** (une fois par poste, et à chaque mise à jour du kit) :
    ```
