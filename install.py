@@ -5,10 +5,12 @@ Le kit a deux couches :
   projets/<p>/      un profil par projet → dans chaque repo du projet
       commun/         contexte.md, regles-metier.md, erreurs-connues.md → <repo>/.gemini/projet/
       repos/<r>/      GEMINI.md, .gemini/skills/, .gemini/protected-*.txt → <repo>/
+  specs-template/   dossier des User Stories → <racine_specs> (hors des repos, jamais écrasé)
 
 Exemples (depuis le dossier du kit) :
-  python install.py                                   installe ou met à jour le socle
+  python install.py [--with-gate] [--with-lint]       installe ou met à jour le socle
   python install.py --projet mon-projet --repo mon-api=C:\\dev\\mon-api --repo mon-front=C:\\dev\\mon-front
+                    [--specs-root C:\\dev\\specs]   (défaut : <parent commun des repos>/specs)
   python install.py --nouveau-projet monprojet        crée projets/monprojet/ depuis le modèle
   python install.py --recuperer --projet monprojet --repo mon-api=C:\\dev\\mon-api
                                                       copie le contexte d'un repo dans le kit
@@ -19,6 +21,7 @@ Exemples (depuis le dossier du kit) :
 import argparse
 import datetime
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -28,9 +31,14 @@ KIT = Path(__file__).resolve().parent
 SOCLE = KIT / "socle"
 PROJETS = KIT / "projets"
 MODELE = PROJETS / "_modele"
-HOOK_BLOCKS = [KIT / "settings" / "hooks.json", KIT / "settings" / "hooks-lint-optionnel.json"]
-BACKUP_ITEMS = ["GEMINI.md", "settings.json", "skills", "commands", "agents", "hooks"]
+SPECS_TEMPLATE = KIT / "specs-template"
+HOOK_BLOCKS = {"base": KIT / "settings" / "hooks.json",
+               "lint": KIT / "settings" / "hooks-lint-optionnel.json",
+               "gate": KIT / "settings" / "hooks-gate-optionnel.json"}
+BACKUP_ITEMS = ["GEMINI.md", "settings.json", "skills", "commands", "agents", "hooks", "kit"]
 DOSSIER_PROJET = Path(".gemini") / "projet"  # où va commun/ dans chaque repo
+SPECS_MD = DOSSIER_PROJET / "specs.md"  # généré par repo : chemin local de la racine des US
+NE_PAS_ECRASER = {Path("kit") / "options.md"}  # réglages de l'utilisateur
 
 DRY = False
 STAMP = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -81,7 +89,7 @@ def supprimer(chemins, plafond):
 
 # ---------------------------------------------------------------- hooks / settings.json
 def hook_names():
-    blocks = [json.loads(p.read_text(encoding="utf-8")) for p in HOOK_BLOCKS]
+    blocks = [json.loads(p.read_text(encoding="utf-8")) for p in HOOK_BLOCKS.values()]
     return {h["name"] for b in blocks for groups in b["hooks"].values()
                            for g in groups for h in g["hooks"]}
 
@@ -129,12 +137,53 @@ def retirer_hooks_kit(settings):
         del settings["hooks"]
 
 
-def ajouter_hooks_kit(settings, avec_lint, python_cmd):
-    home = str(gemini_home()).replace("\\", "/")
-    for path in HOOK_BLOCKS[: 2 if avec_lint else 1]:
+def ajouter_hooks_kit(settings, blocs, python_cmd):
+    home = slash(gemini_home())
+    for path in (HOOK_BLOCKS[b] for b in blocs):
         text = path.read_text(encoding="utf-8").replace("{{GEMINI_HOME}}", home).replace("{{PYTHON}}", python_cmd)
         for event, groups in json.loads(text)["hooks"].items():
             settings.setdefault("hooks", {}).setdefault(event, []).extend(groups)
+
+
+def slash(path):
+    return str(path).replace("\\", "/")
+
+
+def inclure_dossiers(settings, chemins, retirer=False):
+    """Ajoute (ou retire) des dossiers de context.includeDirectories sans toucher aux autres."""
+    contexte = settings.setdefault("context", {})
+    actuels = contexte.get("includeDirectories", [])
+    cles = {slash(c).lower().rstrip("/") for c in chemins}
+    garder = [d for d in actuels if not (retirer and slash(d).lower().rstrip("/") in cles)]
+    deja = {slash(d).lower().rstrip("/") for d in garder}
+    ajouts = [] if retirer else [slash(c) for c in chemins if slash(c).lower().rstrip("/") not in deja]
+    if ajouts:
+        dire(f"Ajout aux répertoires inclus de Gemini : {', '.join(ajouts)}")
+    contexte["includeDirectories"] = garder + ajouts
+    if not contexte["includeDirectories"]:
+        del contexte["includeDirectories"]
+    if not contexte:
+        del settings["context"]
+
+
+def modifier_settings(fonction):
+    """Lit settings.json, applique fonction(settings), réécrit ; JSON invalide → problème, rien écrit."""
+    path = gemini_home() / "settings.json"
+    try:
+        settings = lire_settings(path)
+    except ValueError as exc:
+        problemes.append(f"{path} n'est pas du JSON valide ({exc}) : rien n'y a été écrit. "
+                         "Corrige le fichier puis relance.")
+        return
+    fonction(settings)
+    ecrire_json(path, settings)
+
+
+def ecrire_texte(path, texte):
+    dire(f"Écriture de {path}")
+    if not DRY:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(texte, encoding="utf-8")
 
 
 def ecrire_json(path, data):
@@ -160,33 +209,42 @@ def installer_socle(args):
                 (shutil.copytree if src.is_dir() else shutil.copy2)(src, backup / item)
 
     for rel in fichiers(SOCLE):
+        if rel in NE_PAS_ECRASER and (gh / rel).exists():
+            dire(f"Conservé (tes réglages) : {rel.as_posix()}")
+            continue
         copier(SOCLE / rel, gh / rel)
 
-    settings_path = gh / "settings.json"
-    try:
-        settings = lire_settings(settings_path)
-    except ValueError as exc:
-        problemes.append(f"{settings_path} n'est pas du JSON valide ({exc}) : hooks NON installés. "
-                         "Corrige le fichier ou ajoute à la main le bloc de settings/hooks.json.")
-        return
+    # Option garde-fou alignée sur la présence du hook ; fichier d'état créé si absent.
+    options = gh / "kit" / "options.md"
+    texte = options.read_text(encoding="utf-8") if options.exists() else (SOCLE / "kit" / "options.md").read_text(encoding="utf-8")
+    valeur = "activé" if args.with_gate else "désactivé"
+    nouveau = "\n".join(f"- garde_fou_cadrage: {valeur}" if l.startswith("- garde_fou_cadrage:") else l
+                        for l in texte.splitlines()) + "\n"
+    if nouveau != texte:
+        ecrire_texte(options, nouveau)
+    etat = gh / "kit" / "etat-cadrage.json"
+    if args.with_gate and not etat.exists():
+        ecrire_texte(etat, '{"statut": "aucun"}\n')
+
     python_cmd = python_command()
     dire(f"Commande Python des hooks : {python_cmd}")
-    retirer_hooks_kit(settings)
-    ajouter_hooks_kit(settings, args.with_lint, python_cmd)
-    ecrire_json(settings_path, settings)
+    blocs = ["base"] + (["lint"] if args.with_lint else []) + (["gate"] if args.with_gate else [])
+
+    def appliquer(settings):
+        retirer_hooks_kit(settings)
+        ajouter_hooks_kit(settings, blocs, python_cmd)
+        inclure_dossiers(settings, [gh / "kit"])  # options et état du cadrage modifiables par l'agent
+    modifier_settings(appliquer)
 
 
 def desinstaller_socle():
     gh = gemini_home()
-    supprimer([gh / r for r in fichiers(SOCLE)], gh)
-    settings_path = gh / "settings.json"
-    try:
-        settings = lire_settings(settings_path)
-        retirer_hooks_kit(settings)
-        if settings_path.exists():
-            ecrire_json(settings_path, settings)
-    except ValueError as exc:
-        problemes.append(f"{settings_path} illisible ({exc}) : retire les hooks du kit à la main.")
+    kit_dir = gh / "kit"
+    racines = lire_racines()
+    supprimer([gh / r for r in fichiers(SOCLE)] + [kit_dir / "etat-cadrage.json", kit_dir / "racines-specs.txt"], gh)
+    if (gh / "settings.json").exists():
+        modifier_settings(lambda s: (retirer_hooks_kit(s), inclure_dossiers(s, [kit_dir] + racines, retirer=True)))
+    print("Les dossiers des US (racines des specs) ne sont jamais supprimés.")
     print("Les sauvegardes backup-* de .gemini sont conservées : restaure-les si besoin.")
 
 
@@ -252,22 +310,72 @@ def exclure(repo, entrees):
                 f.write(("\n" if lignes and lignes[-1] else "") + "\n".join(nouvelles) + "\n")
 
 
+def lire_racines():
+    path = gemini_home() / "kit" / "racines-specs.txt"
+    if not path.exists():
+        return []
+    return [Path(l.strip()) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def racine_par_defaut(repos):
+    commun = Path(os.path.commonpath([str(r) for r in repos]))
+    if commun in repos:  # un seul repo (ou repos imbriqués) : à côté, pas dedans
+        commun = commun.parent
+    return commun / "specs"
+
+
+def repo_englobant(chemin):
+    for p in [chemin, *chemin.parents]:
+        if (p / ".git").exists():
+            return p
+    return None
+
+
+def installer_specs(racine):
+    """Crée la racine des US et y copie le modèle sans jamais écraser un fichier existant."""
+    dire(f"Racine des US : {racine}")
+    for rel in fichiers(SPECS_TEMPLATE):
+        dest = racine / rel
+        if dest.exists():
+            continue  # tes US et modèles modifiés ne sont jamais écrasés
+        copier(SPECS_TEMPLATE / rel, dest)
+    englobant = repo_englobant(racine)
+    if englobant:  # garde-fou : jamais commité
+        dire(f"La racine des US est dans le repo {englobant} : exclusion locale.")
+        exclure(englobant, ["/" + racine.relative_to(englobant).as_posix() + "/"])
+    racines = lire_racines()
+    if not any(slash(r).lower() == slash(racine).lower() for r in racines):
+        ecrire_texte(gemini_home() / "kit" / "racines-specs.txt",
+                     "".join(slash(r) + "\n" for r in racines + [racine]))
+    modifier_settings(lambda s: inclure_dossiers(s, [racine]))
+
+
 def installer_projet(args):
     projet = PROJETS / args.projet
-    for nom, repo in lire_repos(args):
+    repos = lire_repos(args)
+    if not repos:
+        return
+    racine = Path(args.specs_root).expanduser().resolve() if args.specs_root else racine_par_defaut([r for _, r in repos])
+    installer_specs(racine)
+    for nom, repo in repos:
         dire(f"--- {args.projet} / {nom} → {repo}")
         paires = correspondances(projet, nom, repo)
         for src, dest in paires:
             copier(src, dest, sauvegarder=True)
+        ecrire_texte(repo / SPECS_MD, f"""# User Stories du projet (fichier généré par l'installeur)
+- racine_specs: {slash(racine)}
+- Mode d'emploi : {slash(racine)}/README.md ; modèles : {slash(racine)}/_modeles/
+""")
         racines = sorted({d.relative_to(repo).parts[0] + ("/" if len(d.relative_to(repo).parts) > 1 else "")
-                          for _, d in paires})
+                          for _, d in paires} | {".gemini/"})
         exclure(repo, ["/" + r for r in racines])
 
 
 def desinstaller_projet(args):
     projet = PROJETS / args.projet
     for nom, repo in lire_repos(args):
-        supprimer([dest for _, dest in correspondances(projet, nom, repo)], repo)
+        supprimer([dest for _, dest in correspondances(projet, nom, repo)] + [repo / SPECS_MD], repo)
+    print("Le dossier des US est conservé (il contient tes US et tes cadrages).")
 
 
 def recuperer_projet(args):
@@ -280,6 +388,8 @@ def recuperer_projet(args):
             paires.append((repo / "GEMINI.md", projet / "repos" / nom / "GEMINI.md"))
         for rel in fichiers(repo / ".gemini"):
             src = repo / ".gemini" / rel
+            if rel == Path("projet") / "specs.md":
+                continue  # propre à ce poste : régénéré à l'installation
             if rel.parts[0] == "projet":
                 paires.append((src, projet / "commun" / Path(*rel.parts[1:])))
             elif rel.name != "settings.json":
@@ -335,6 +445,10 @@ def verifier(args):
         "kit-guard-git-push": [({"tool_name": "run_shell_command", "tool_input": {"command": "git push --force"}}, 2),
                                   ({"tool_name": "run_shell_command", "tool_input": {"command": "git status"}}, 0)],
     }
+    inclus = {slash(d).lower().rstrip("/") for d in settings.get("context", {}).get("includeDirectories", [])}
+    controle(slash(gh / "kit").lower() in inclus, f"{slash(gh / 'kit')} dans context.includeDirectories")
+    if "kit-gate-cadrage" in commandes:
+        controle((gh / "kit" / "etat-cadrage.json").exists(), "Garde-fou : fichier d'état présent")
     for name, tests in cas.items():
         if name not in commandes:
             controle(False, f"Hook {name} présent dans settings.json")
@@ -350,8 +464,17 @@ def verifier(args):
         paires = correspondances(projet, nom, repo)
         manquants = [d for _, d in paires if not d.exists()]
         controle(not manquants, f"{args.projet}/{nom} dans {repo} : {len(paires) - len(manquants)}/{len(paires)} fichiers")
+        specs = repo / SPECS_MD
+        controle(specs.exists(), f"{SPECS_MD.as_posix()} présent dans {repo}")
+        if specs.exists():
+            ligne = next((l for l in specs.read_text(encoding="utf-8").splitlines() if "racine_specs:" in l), "")
+            racine = ligne.split("racine_specs:", 1)[-1].strip()
+            controle(bool(racine) and Path(racine).is_dir(), f"Racine des US {racine} existe")
+            controle(racine.lower().rstrip("/") in inclus, f"Racine des US {racine} dans context.includeDirectories")
         gemini_md = repo / "GEMINI.md"
         if gemini_md.exists():
+            importe = "@./.gemini/projet/specs.md" in gemini_md.read_text(encoding="utf-8")
+            controle(importe, f"{gemini_md} importe @./.gemini/projet/specs.md (ajoute cette ligne en tête)")
             for ligne in gemini_md.read_text(encoding="utf-8").splitlines():
                 if ligne.startswith("@"):
                     cible = (repo / ligne[1:].strip()).resolve()
@@ -381,6 +504,10 @@ def main():
     p.add_argument("--repo", action="append", metavar="NOM=CHEMIN",
                    help="repo du projet (répétable) : nom du dossier repos/<nom> = chemin local du repo")
     p.add_argument("--with-lint", action="store_true", help="socle : ajoute le hook ruff (non bloquant)")
+    p.add_argument("--with-gate", action="store_true",
+                   help="socle : ajoute le garde-fou qui bloque le code pendant un cadrage non validé")
+    p.add_argument("--specs-root", metavar="CHEMIN",
+                   help="projet : dossier des User Stories (défaut : <parent commun des repos>/specs)")
     p.add_argument("--dry-run", action="store_true", help="affiche ce qui serait fait, n'écrit rien")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--verifier", action="store_true", help="contrôle le socle (et le projet si --projet)")

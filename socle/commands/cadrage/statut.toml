@@ -1,0 +1,15 @@
+description = "Lister les cadrages en cours et validés, avec leur avancement"
+prompt = """
+Liste les cadrages du projet. Racine : racine_specs du contexte projet (absente : dis-le et arrête-toi).
+
+Filtre éventuel (feature Fxx, statut, mot-clé) : {{args}}
+
+Procédure : trouve les fichiers <racine_specs>/*/cadrages/*.md (glob), lis leur en-tête YAML, garde les
+statuts en_cours et validé (tous si le filtre le demande). Pour chacun, compte les étapes cochées de la
+section 11, par repo ([back] / [front]). Ne modifie aucun fichier.
+
+Format de sortie :
+| Cadrage | Statut | US | Repos | Étapes faites / total (back, front) | Prochaine étape |
+|---|---|---|---|---|---|
+Puis, si un cadrage validé a des étapes restantes pour le repo courant, propose de les reprendre.
+"""

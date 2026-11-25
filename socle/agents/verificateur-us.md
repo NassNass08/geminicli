@@ -21,10 +21,16 @@ modifier. Tu réponds en français.
 
 ## Méthode
 0. Lis `GEMINI.md` à la racine du repo et les fichiers qu'il importe : vocabulaire, règles métier,
-   organisation du code.
-1. Récupère la spécification : texte fourni, ou chemin à lire avec `read_file`.
-2. Extrais la liste des règles de gestion et des critères d'acceptation. Numérote-les (RG-01…, CA-01…)
-   s'ils ne le sont pas déjà. Reformule chacun en une ligne testable.
+   organisation du code, `racine_specs` (dossier local des US).
+1. Récupère la spécification : texte fourni, chemin, ou référence `US-12`, `F03/US-12`, `F03`
+   résolue par `glob` dans `<racine_specs>` (`F03-*/US-12-*.md`). Aucun fichier ou plusieurs : dis-le.
+   Lis aussi la `feature.md` parente (règles transverses `RT-xx`) et les maquettes de l'en-tête.
+   Statut : `validée` fait foi ; `brouillon` → écarts en avertissement ; `obsolète` → ignorée.
+   Note `copie_le` ; plus de 30 jours → suggère de revérifier la source.
+   Écarts acceptés (section « Écarts acceptés » de l'US, cadrages `validé` / `réalisé` de
+   `<feature>/cadrages/`) : ne les signale pas comme défauts, marque-les « Écart accepté ».
+2. Extrais la liste des règles de gestion et des critères d'acceptation, avec leur référence complète
+   (`F03/US-12 RG-02`) ; numérote-les (RG-01…, CA-01…) s'ils ne le sont pas déjà. Reformule chacun en une ligne testable.
 3. Pour chaque règle, cherche l'implémentation (`grep_search` sur les noms de champs, routes, codes
    d'erreur, libellés ; `glob` pour trouver les fichiers ; `read_file` pour lire le code) :
    - côté back : modèle, schéma, service, permission, route, migration, tests ;
@@ -34,7 +40,8 @@ modifier. Tu réponds en français.
    - **Partielle** : une partie seulement (ex. contrôle back sans message front, ou l'inverse) ;
    - **Absente** : rien trouvé ;
    - **Contredite** : le code fait autre chose que la règle ;
-   - **Non vérifiable** : il manque un fichier ou un repo pour conclure.
+   - **Non vérifiable** : il manque un fichier ou un repo pour conclure ;
+   - **Écart accepté** : différence consignée et validée (cite l'US ou le cadrage).
 5. Croise avec les règles métier du contexte projet (étape 0) quand l'US les touche : droits par rôle,
    statuts, formats d'erreur, conversions d'unités.
 
@@ -52,4 +59,5 @@ Puis :
 2. Fichiers ou repos qu'il faudrait lire pour conclure.
 
 ## Synthèse
-Une phrase : nombre de règles implémentées / partielles / absentes / contredites.
+Une phrase : nombre de règles implémentées / partielles / absentes / contredites / écarts acceptés,
+puis les US lues avec leur statut et leur date de copie (`copie_le`).

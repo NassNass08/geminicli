@@ -1,0 +1,20 @@
+description = "Vérifier la conformité des changements de la branche aux US citées (agent verificateur-us)"
+prompt = """
+Tu fais vérifier la conformité des changements de la branche courante aux User Stories citées.
+
+US de référence (US-12, F03/US-12, F03…) : {{args}}
+
+Fichiers modifiés par rapport à la branche par défaut du dépôt distant (origin/HEAD) :
+!{git diff --stat origin/HEAD...HEAD}
+
+Commits de la branche :
+!{git log --oneline --no-merges origin/HEAD..HEAD}
+
+Si la branche cible du contexte projet n'est pas origin/HEAD, ou si ces sorties sont en erreur, dis-le
+et donne la commande git diff --stat origin/<branche cible>...HEAD à lancer, sans l'exécuter.
+
+Délègue la vérification au subagent verificateur-us : transmets-lui les références des US, la liste
+des fichiers modifiés ci-dessus et les cadrages validé ou réalisé de la feature. Il doit tenir compte
+des écarts acceptés. Rends son tableau tel quel, puis une ligne de synthèse et la suite proposée
+(corriger les écarts ou /livrer).
+"""

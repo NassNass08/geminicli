@@ -1,16 +1,22 @@
-description = "Cadrer une user story ou une évolution avant de coder"
+description = "Analyse critique d'une User Story : complétude, ambiguïtés, testabilité, contradictions"
 prompt = """
-Tu cadres une évolution du projet courant. Applique la procédure du skill cadrer-evolution (active-le).
+Tu fais l'analyse critique d'une User Story, SANS cadrer de développement et SANS écrire de code ni
+modifier de fichier. Pour préparer le développement d'une demande : /cadrer.
 
-User story, texte ou chemin de fichier fourni par l'utilisateur :
+US à analyser (référence US-12, F03/US-12, chemin, ou texte collé) :
 {{args}}
-Si c'est un chemin, lis le fichier.
+Résous la référence avec le skill user-stories (lis aussi la feature.md et les maquettes listées).
 
-Consignes :
-- N'écris AUCUN code et ne modifie aucun fichier.
-- Lis le code concerné (back et front) avant de proposer quoi que ce soit.
-- Rends : Objectif, Existant, Impacts (back, front, effets de bord), Règles de gestion numérotées
-  RG-01…, Questions ouvertes avec une proposition par défaut, Plan par étapes (back puis front).
-- Les suppositions sont écrites « Hypothèse à vérifier ».
-- Termine par : « Je n'écris pas de code avant ta validation. »
+Vérifie :
+- complétude : rôle, déclencheur, résultat, cas d'erreur, droits, données concernées ;
+- ambiguïtés : seuils et opérateurs, termes non définis dans le glossaire, « etc. » ;
+- testabilité : chaque RG est-elle une phrase vérifiable ? chaque CA est-il un Gherkin exécutable ?
+- contradictions : avec les autres US de la feature, les règles transverses, les maquettes, les règles
+  métier du contexte projet et le code existant (lis-le ; cite fichier:ligne) ;
+- fraîcheur : copie_le et statut.
+
+Format de sortie :
+## Résumé (2 lignes, statut et copie_le)
+## Problèmes, par gravité (bloquant / important / mineur) — règle, problème, proposition
+## Questions à poser au métier (numérotées, prêtes à copier)
 """

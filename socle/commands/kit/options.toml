@@ -1,0 +1,16 @@
+description = "Afficher ou modifier les options du kit (cadrage, contrôle des US, garde-fou)"
+prompt = """
+Tu gères les options du kit, dans le fichier ~/.gemini/kit/options.md.
+
+Demande : {{args}}
+Syntaxe : vide = afficher ; « cadrage on|off » → cadrage_automatique ; « us on|off » →
+controle_ecarts_us ; « garde-fou on|off » → garde_fou_cadrage. Plusieurs à la fois possible.
+
+Étapes :
+1. Lis le fichier et affiche les valeurs actuelles (activé / désactivé).
+2. Demande de modification : montre l'avant / après des lignes concernées, puis écris après accord.
+   Ne change que les lignes demandées.
+3. garde-fou on : préviens que le hook kit-gate-cadrage doit être installé (python install.py
+   --with-gate) pour que le blocage soit réel ; sans lui, l'option ne change que tes consignes.
+4. Rappelle : « Lance /memory reload pour appliquer. »
+"""

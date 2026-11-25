@@ -1,5 +1,6 @@
 @./.gemini/projet/contexte.md
 @./.gemini/projet/regles-metier.md
+@./.gemini/projet/specs.md
 
 # Repo <nom-du-repo>
 

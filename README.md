@@ -14,16 +14,18 @@ que **Python 3** et **Gemini CLI**. Tout se fait avec `install.py`.
 gemini-kit/
 ├── socle/                  général, installé une fois  → %USERPROFILE%\.gemini\
 │   ├── GEMINI.md             ta méthode, ton style, tes conventions de livraison et Git
-│   ├── skills/               cadrer-evolution, traiter-revue-mr, diagnostiquer-erreur
-│   ├── commands/             /livrer, /evaluer, /expliquer, /revue:repondre, /us:analyser,
-│   │                         /test:diagnostiquer, /resume:chef-projet, /resume:tech-lead
+│   ├── kit/options.md        options : cadrage automatique, contrôle des US, garde-fou
+│   ├── skills/               cadrer-evolution, user-stories, traiter-revue-mr, diagnostiquer-erreur
+│   ├── commands/             /livrer, /evaluer, /expliquer, /revue:repondre, /test:diagnostiquer,
+│   │                         /resume:*, /cadrer, /cadrage:*, /us:*, /kit:options
 │   ├── agents/               relecteur, verificateur-us (ils lisent le contexte du projet)
-│   └── hooks/                fichiers et branches protégés (listes globales + listes du repo)
+│   └── hooks/                fichiers et branches protégés, garde-fou de cadrage (optionnel)
 ├── projets/
 │   ├── _modele/            squelette vide d'un profil + modèle de skill
 │   └── <projet>/           un profil = un projet       → dans chaque repo du projet
 │       ├── commun/           contexte.md, regles-metier.md, erreurs-connues.md → <repo>\.gemini\projet\
 │       └── repos/<repo>/     GEMINI.md, .gemini\skills\, .gemini\protected-*.txt → <repo>\
+├── specs-template/         dossier des User Stories (modèles, exemple) → <racine_specs> (section 11)
 ├── settings/               blocs de hooks fusionnés dans settings.json
 └── install.py
 ```
@@ -40,21 +42,31 @@ n'apparaît dans `git status`, rien n'est commité.
 | Élément | Rôle | Déclenchement |
 |---|---|---|
 | `socle/GEMINI.md` | Méthode, vérification, format des réponses, livraison, Git | Chargé à chaque prompt |
-| Skill `cadrer-evolution` | Cadrer une US / évolution avant de coder | Auto ou `/us:analyser` |
+| `socle/kit/options.md` | Options par défaut (cadrage automatique, contrôle des US, garde-fou) | Importé par le GEMINI.md global ; `/kit:options` |
+| Skill `cadrer-evolution` | Classer la demande, cadrer (léger ou complet, persisté), valider, coder par étapes | Auto (demande de fonctionnalité) ou `/cadrer` |
+| Skill `user-stories` | Retrouver une US (`US-12`, `F03/US-12`, `F03`), lire feature et maquettes, contrôler les écarts | Auto (référence à une US) |
 | Skill `traiter-revue-mr` | Traiter un commentaire de relecteur | Auto ou `/revue:repondre` |
 | Skill `diagnostiquer-erreur` | Diagnostiquer une erreur, un test ou un build en échec | Auto ou `/test:diagnostiquer` |
 | `/livrer` | Commits conventionnels + description de MR | Manuel |
 | `/evaluer <fichier>` | Évaluer un fichier par rapport aux conventions du projet | Manuel |
 | `/expliquer <cible>` | Explication pédagogique par blocs | Manuel |
 | `/revue:repondre <commentaire>` | Analyse + correction + réponse au relecteur | Manuel |
-| `/us:analyser <US ou chemin>` | Cadrage sans code | Manuel |
 | `/test:diagnostiquer <sortie>` | Diagnostic d'erreur | Manuel |
 | `/resume:chef-projet [branche]` | Résumé non technique de la branche | Manuel |
 | `/resume:tech-lead [branche]` | Résumé technique avec Mermaid | Manuel |
+| `/cadrer <demande>` | Cadrage complet persisté, quelle que soit l'option | Manuel |
+| `/cadrage:valider [cadrage]` | Valide le cadrage en cours et démarre l'étape 1 | Manuel |
+| `/cadrage:statut [filtre]` | Cadrages en cours et validés, avec avancement | Manuel |
+| `/us:nouvelle <Fxx> <texte>` | Crée une US au modèle depuis un texte collé (brouillon, après accord) | Manuel |
+| `/us:lister [Fxx]` | Tableau des features et US (statut, âge de la copie) | Manuel |
+| `/us:analyser <US>` | Analyse critique d'une US (sans cadrage ni code) | Manuel |
+| `/us:verifier <US>` | Conformité des changements de la branche aux US (agent `verificateur-us`) | Manuel |
+| `/kit:options [cadrage on\|off] [us on\|off] [garde-fou on\|off]` | Affiche ou modifie les options | Manuel |
 | Subagent `relecteur` | Relecture exigeante, lecture seule, selon les règles du projet | « demande au relecteur de… » |
-| Subagent `verificateur-us` | US ↔ code, règle par règle | « vérifie l'US … » |
+| Subagent `verificateur-us` | US ↔ code, règle par règle, écarts acceptés exclus | `/us:verifier` ou « vérifie l'US … » |
 | Hook `kit-protect-files` | Bloque l'écriture des fichiers protégés (liste globale + `<repo>/.gemini/protected-files.txt`) et des migrations Alembic existantes | Avant `write_file` / `replace` |
 | Hook `kit-guard-git-push` | Bloque push forcé sans lease, push vers une branche partagée (globale + `<repo>/.gemini/protected-branches.txt`), `--no-verify` | Avant `run_shell_command` |
+| Hook `kit-gate-cadrage` (optionnel) | Bloque l'écriture hors du dossier des US tant qu'un cadrage est en cours sans validation | Avant `write_file` / `replace`, avec `--with-gate` |
 | Hook `kit-lint-python` (optionnel) | `ruff check` après écriture d'un `.py` | Après `write_file` / `replace`, avec `--with-lint` |
 | `projets/_modele/` | Squelette d'un profil projet et modèle de skill | `install.py --nouveau-projet` |
 
@@ -84,7 +96,8 @@ n'apparaît dans `git status`, rien n'est commité.
    ```
    Il vérifie les fichiers, les imports du `GEMINI.md` de chaque repo, et lance réellement les hooks.
 
-Options : `--dry-run` partout ; `--with-lint` avec l'installation du socle. Si `python` n'existe pas :
+Options : `--dry-run` partout ; `--with-lint` et `--with-gate` avec l'installation du socle ;
+`--specs-root <chemin>` avec l'installation d'un projet (dossier des US, section 11). Si `python` n'existe pas :
 `py` ou `uv run python`. Toute installation est relançable ; un fichier de repo modifié à la main est
 sauvegardé en `<fichier>.bak-<date>` avant d'être remplacé.
 
@@ -268,8 +281,8 @@ python install.py --recuperer --projet mon-projet --repo <repo>=C:\chemin\repo
 Lance `gemini` depuis un repo du projet (accepte la confiance du dossier si Gemini la demande), puis :
 
 1. `/memory show` : le socle, puis le `GEMINI.md` du repo avec le contexte et les règles métier importés.
-2. `/skills list` : les 3 skills du socle + ceux du projet pour ce repo.
-3. `/commands list` : 8 commandes.
+2. `/skills list` : les 4 skills du socle (dont `user-stories`) + ceux du projet pour ce repo.
+3. `/commands list` : 15 commandes.
 4. `/tools` : les outils `read_file`, `glob`, `grep_search`, `list_directory`, `run_shell_command`
    doivent exister. Si un nom diffère dans ta version, corrige la ligne `tools:` de
    `.gemini\agents\relecteur.md` et `.gemini\agents\verificateur-us.md`.
@@ -279,7 +292,8 @@ Lance `gemini` depuis un repo du projet (accepte la confiance du dossier si Gemi
 
 ## 7. Utilisation au quotidien
 
-- **Nouvelle US** : `/us:analyser <texte de l'US ou chemin>` → réponds aux questions, valide le plan, puis demande le code.
+- **Nouvelle fonctionnalité** : décris-la (ou `/cadrer <demande>`) → réponds aux questions, valide le cadrage, Gemini code par étapes.
+- **Nouvelle US** : `/us:nouvelle F03 <texte collé>`, puis `/us:analyser F03/US-12` pour la challenger.
 - **Retour de revue** : `/revue:repondre <commentaire collé>`.
 - **Test qui échoue** : `/test:diagnostiquer <sortie de tests ou de build>`.
 - **Fin de dev** : « demande au relecteur de relire mes changements », puis `git add` et `/livrer`.
@@ -324,7 +338,8 @@ Le kit suit la documentation de Gemini CLI ; ces points peuvent varier selon ta 
 - noms des outils des subagents (`/tools`, voir section 6) ;
 - import `@./.gemini/projet/...` depuis le `GEMINI.md` du repo (vérifier avec `/memory show`) ;
 - skills de workspace (`<repo>/.gemini/skills/`) pris en compte dans un dossier approuvé ;
-- hooks actifs sans réglage supplémentaire (`/hooks panel`).
+- hooks actifs sans réglage supplémentaire (`/hooks panel`) ;
+- `context.includeDirectories` pris en compte depuis `~/.gemini/settings.json` (sinon : section 11.7).
 
 ## 10. Passer en mode équipe
 
@@ -332,3 +347,101 @@ Le profil d'un projet a déjà la bonne forme : pour le partager, commite dans l
 l'installeur y dépose (`GEMINI.md`, `.gemini/projet/`, `.gemini/skills/`, `.gemini/protected-*.txt`)
 après avoir retiré `/GEMINI.md` et `/.gemini/` de `.git/info/exclude`. Chacun garde son socle personnel
 dans `~/.gemini` ; valide avec l'équipe les conventions de livraison avant de les mettre dans le projet.
+
+Pour les User Stories : un dépôt dédié (`<projet>-specs`) pourrait partager le dossier des US et les
+cadrages ; plus tard, un connecteur vers l'outil de spécification pourrait remplacer la saisie
+manuelle (hors périmètre actuel).
+
+## 11. US et cadrage
+
+### 11.1 Le circuit
+
+```
+US locales (référence, saisies à la main depuis l'outil de spécification)
+      │
+      ▼
+Cadrage métier + technique (challenge, écarts avec les US, plan) ──► fichier de cadrage persisté
+      │  validation explicite du développeur
+      ▼
+Développement conforme au cadrage, étape par étape
+      │
+      ▼
+Vérification de conformité (agent verificateur-us, /us:verifier) ──► /livrer
+```
+
+Chaque demande est classée : cadrage **complet** (nouvelle fonctionnalité, règle métier, écran ou
+endpoint, migration, droits, back et front), **léger** (évolution limitée, 10 lignes, un « ok » suffit)
+ou **aucun** (bug à cause claire, question, revue, livraison…). Aucun code n'est écrit avant la
+validation du cadrage (« validé », « go », « ok pour le dev », ou `/cadrage:valider`).
+
+### 11.2 Le dossier des US
+- Installé par `install.py --projet …` dans `<parent commun des repos>\specs\` (ou `--specs-root`),
+  **hors des repos** : jamais commité, sans toucher aux `.gitignore`. Une racine placée dans un repo
+  est ajoutée à son `.git\info\exclude`.
+- Contenu : `README.md` (mode d'emploi), `_modeles/` (feature, user-story, cadrage), `F00-exemple/`
+  (fictive, `obsolète`). Un fichier existant n'est **jamais** écrasé, même à la réinstallation.
+- Chaque repo reçoit `.gemini/projet/specs.md` (chemin de la racine), importé par son `GEMINI.md`
+  (ligne `@./.gemini/projet/specs.md` à ajouter en tête d'un profil créé avant cette version).
+- La racine et `~/.gemini/kit/` sont ajoutés à `context.includeDirectories` de `~/.gemini/settings.json`
+  pour que Gemini puisse les lire et y écrire.
+- Statuts : `validée` fait foi, `brouillon` = avertissement, `obsolète` = ignorée. Gemini ne modifie
+  jamais une US ni son statut sans ton accord.
+
+### 11.3 Saisir et référencer une US
+- `/us:nouvelle F03 <texte collé>` : fichier au modèle, RG/CA numérotés, manques listés sans rien
+  inventer, écrit en `brouillon` après accord. Complète `source`, `version_source`, `copie_le`,
+  ajoute les maquettes dans `maquettes/`, puis passe en `validée`.
+- Dans un prompt : `US-12`, `F03/US-12`, `F03`, ou `@<racine>/F03-…/US-12-….md`. Gemini lit aussi la
+  `feature.md` et les maquettes (une maquette donne la forme ; le texte de l'US prévaut).
+
+### 11.4 Options et surcharges
+- Fichier `%USERPROFILE%\.gemini\kit\options.md` (conservé aux réinstallations) :
+  `cadrage_automatique`, `controle_ecarts_us`, `garde_fou_cadrage` à `activé` / `désactivé`.
+  Modifie-le avec `/kit:options …` ou à la main, puis `/memory reload`.
+- Dans un prompt, pour la demande en cours : `#sans-cadrage`, `#sans-us`, `#cadrage` (force le complet).
+  Toute étape sautée est annoncée en une ligne.
+
+### 11.5 Garde-fou optionnel
+`python install.py --with-gate` installe le hook `kit-gate-cadrage` et passe `garde_fou_cadrage` à
+`activé`. Tant que `~/.gemini/kit/etat-cadrage.json` vaut `en_cadrage`, toute écriture hors du dossier
+des US et de `~/.gemini/kit/` est bloquée. Gemini passe l'état à `validé` après ta validation, puis à
+`aucun` en fin de travail. Pour le débloquer à la main : remets `{"statut": "aucun"}` dans le fichier.
+Réinstaller sans `--with-gate` retire le hook et remet l'option à `désactivé`.
+
+### 11.6 Limites
+- Les règles de cadrage sont des **consignes** : le modèle peut les oublier. Seul le garde-fou bloque,
+  et il ne protège pas d'une auto-validation par l'agent.
+- Les US sont des **copies** : elles dérivent de la source. `copie_le` est rappelé dans chaque rapport
+  d'écart ; au-delà de 30 jours, Gemini suggère de revérifier.
+- Le dossier est **local** : ni partagé avec l'équipe, ni sauvegardé par Git. Sauvegarde-le toi-même.
+- Gemini ne se souvient pas des conversations : la mémoire durable, ce sont les US et les cadrages.
+  En complément : `gemini --resume` / `/resume` (reprise de session) et le mode plan en lecture seule
+  (`/plan`, `--approval-mode=plan`), selon ta version.
+
+### 11.7 Vérifications après installation
+1. `python install.py --verifier --projet <p> --repo …` : racine des US, import et inclusion OK.
+2. `/skills list` montre `user-stories` ; `/directory show` liste la racine des US.
+3. `/us:lister` voit `F00-exemple` (US obsolètes).
+4. Une demande de fonctionnalité déclenche un cadrage ; la même avec `#sans-cadrage` le saute.
+Racine non lisible par Gemini : `/directory add <racine>` dans la session, ou lance
+`gemini --include-directories <racine>`.
+
+## 12. Traçabilité des règles US et cadrage
+
+| Règle | Contenu | Fichier(s) |
+|---|---|---|
+| US1 | Le dossier des US est la référence commune back/front, hors Git | specs-template/README.md, install.py, user-stories |
+| US2 | Résoudre `US-xx`, `Fxx/US-xx`, `Fxx`, `@chemin` ; demander si ambigu | socle/GEMINI.md, user-stories, verificateur-us |
+| US3 | Seules les US `validée` font foi ; `brouillon` = avertissement ; `obsolète` ignorée | user-stories, verificateur-us, specs-template/README.md |
+| US4 | Lire la feature parente et les maquettes ; maquette = forme, texte prévaut | user-stories, verificateur-us, specs-template/README.md |
+| US5 | Contrôle des écarts avant de coder : tableau et trois options | socle/GEMINI.md, user-stories, cadrer-evolution, cadrer.toml |
+| US6 | Ne jamais modifier une US ni son statut sans accord | user-stories, us/nouvelle.toml, specs-template/README.md |
+| US7 | Signaler l'âge de la copie (`copie_le`) dans tout rapport d'écart | user-stories, verificateur-us, us/lister.toml |
+| CAD1 | Classer chaque demande : complet / léger / aucun | socle/GEMINI.md, cadrer-evolution |
+| CAD2 | Cadrage complet persisté au modèle imposé | cadrer-evolution, cadrer.toml, specs-template/_modeles/cadrage.md |
+| CAD3 | Lire les cadrages existants de la feature avant d'en ouvrir un | cadrer-evolution, relecteur |
+| CAD4 | Pas de code avant validation explicite du cadrage entier | socle/GEMINI.md, cadrer-evolution, cadrage/valider.toml, gate_cadrage.py |
+| CAD5 | Coder étape par étape ; s'arrêter sur tout écart au cadrage | socle/GEMINI.md, cadrer-evolution, cadrage/valider.toml |
+| CAD6 | Statut du cadrage : en_cours → validé → réalisé / abandonné | cadrer-evolution, cadrage/valider.toml, cadrage/statut.toml |
+| CAD7 | Un cadrage multi-repos ne réalise que les étapes du repo courant | cadrer-evolution, cadrage/valider.toml, cadrage/statut.toml |
+| OPT1 | Respecter `options.md` et les surcharges ; annoncer toute étape sautée | socle/GEMINI.md, socle/kit/options.md, kit/options.toml, cadrer-evolution, user-stories |

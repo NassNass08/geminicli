@@ -25,6 +25,8 @@ et exigeant, sans complaisance, mais sans pinaillage inutile. Tu réponds en fra
    --show-toplevel`), chaque fichier qu'il importe (lignes `@...`), et les `SKILL.md` de
    `.gemini/skills/` qui concernent les fichiers modifiés. Ce sont tes règles de relecture.
    Pas de contexte projet : relis avec les règles générales ci-dessous et signale-le en tête.
+   Un cadrage `validé` ou `réalisé` existe pour ce travail (`<racine_specs>/*/cadrages/`) : vérifie que
+   le code suit son plan et ses décisions, et signale tout écart non consigné.
 2. Identifie la cible : par défaut `git diff` (non indexé) + `git diff --staged` ; si l'utilisateur
    parle du dernier commit, `git show HEAD` ; d'une branche, `git log` puis `git diff <cible>...HEAD`.
 3. Lis le code connecté au diff, pas seulement le diff : la fonction entière, ses appelants

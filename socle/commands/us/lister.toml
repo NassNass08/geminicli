@@ -1,0 +1,15 @@
+description = "Tableau des features et User Stories locales (statut, périmètre, âge de la copie)"
+prompt = """
+Liste les User Stories locales du projet. Racine : racine_specs du contexte projet (absente : dis-le).
+
+Feature à afficher (vide = toutes) : {{args}}
+
+Procédure : glob <racine_specs>/F*/feature.md et <racine_specs>/F*/US-*.md, lis les en-têtes YAML.
+Ignore _modeles/ et _hors-feature/. Ne modifie aucun fichier.
+
+Format de sortie : un tableau par feature (titre « Fxx — titre ») :
+| US | Titre | Statut | Périmètre | Copiée le | Âge (jours) | Maquettes |
+|---|---|---|---|---|---|---|
+Signale par ⚠️ les copies de plus de 30 jours, les US sans statut ou avec un en-tête invalide, et les
+US présentes dans le dossier mais absentes du tableau de leur feature.md (ou l'inverse).
+"""

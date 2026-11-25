@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "name": "kit-gate-cadrage",
+            "type": "command",
+            "command": "{{PYTHON}} \"{{GEMINI_HOME}}/hooks/gate_cadrage.py\"",
+            "timeout": 10000,
+            "description": "Bloque l'écriture de code tant qu'un cadrage est en cours sans validation."
+          }
+        ]
+      }
+    ]
+  }
+}

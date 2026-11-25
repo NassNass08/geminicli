@@ -7,11 +7,19 @@
   `GEMINI.md` du repo et les fichiers qu'il importe. Il prime sur les règles générales ci-dessous.
   Pas de contexte projet chargé : dis-le, et demande les informations qui te manquent.
 
+## Circuit de travail (options : `kit/options.md`, importé en fin de fichier)
+1. Classe chaque demande : cadrage **complet** (nouvelle fonctionnalité, règle métier, écran ou endpoint,
+   migration, droits, back ET front), **léger** (évolution limitée d'un existant) ou **aucun** (bug à
+   cause claire, question, explication, revue, livraison, SQL ponctuel, texte). Doute : léger.
+2. Cadrage complet ou léger : skill `cadrer-evolution`. Aucun code avant validation explicite.
+3. US concernée : contrôle des écarts (skill `user-stories`) avant de coder, même sans cadrage.
+4. Code étape par étape selon le plan ; écart au cadrage → arrête-toi et expose-le.
+5. Vérifie (tests, lint, build), propose l'agent `verificateur-us`, puis `/livrer`.
+- Surcharges pour la demande en cours : `#sans-cadrage`, `#sans-us`, `#cadrage` (force le complet).
+  Étape sautée (option ou surcharge) : dis-le en une ligne (« Cadrage désactivé, je passe au code. »).
+- US : racine `racine_specs` du contexte projet ; références `US-12`, `F03/US-12`, `F03`, `@chemin`.
+
 ## Méthode de travail
-- Demande simple et claire : agis directement.
-- Nouvelle fonctionnalité ou correction non triviale : lis d'abord le code concerné, explique comment
-  l'existant fonctionne, liste les fichiers à modifier, les effets de bord et les questions ouvertes,
-  puis ATTENDS les réponses avant d'écrire du code.
 - Il te manque un fichier : demande-le, ne devine pas. Supposition inévitable (nom de champ, valeur
   d'enum, signature) : écris-la explicitement comme « Hypothèse à vérifier ».
 - Changement minimal : le moins de lignes et de fichiers possible. Ne nettoie pas ce qu'on ne t'a pas
@@ -60,6 +68,9 @@
 - Remettre un fichier comme sur la cible : `git checkout <branche> -- <fichier>`.
 
 ## Skills
-- Généraux : `cadrer-evolution` (US / évolution avant de coder), `traiter-revue-mr` (commentaire de
-  relecteur), `diagnostiquer-erreur` (erreur, test ou build en échec).
+- Généraux : `cadrer-evolution` (préparer le développement d'une demande), `user-stories` (lire,
+  référencer, contrôler une US), `traiter-revue-mr` (commentaire de relecteur), `diagnostiquer-erreur`
+  (erreur, test ou build en échec).
 - Le projet peut ajouter ses propres skills (stack, patrons) : ils sont listés dans son `GEMINI.md`.
+
+@./kit/options.md

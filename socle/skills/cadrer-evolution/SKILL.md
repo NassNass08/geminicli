@@ -1,70 +1,83 @@
 ---
 name: cadrer-evolution
 description: >-
-  Cadrer une nouvelle fonctionnalité, une user story (US), une évolution ou une spécification
-  AVANT d'écrire du code : analyse de l'existant, fichiers impactés, effets de bord, questions,
-  plan par étapes. À utiliser pour "nouvelle fonctionnalité", "user story", "US", "évolution",
-  "je souhaite ajouter", "spécification", "critères d'acceptation", "Gherkin", "feature request",
-  "new feature", "acceptance criteria".
+  Préparer le développement d'une demande AVANT d'écrire du code : classer la demande (cadrage
+  complet, léger ou aucun), challenger la demande face aux US et au code, persister le cadrage, obtenir
+  la validation, puis coder étape par étape. À utiliser pour "nouvelle fonctionnalité", "évolution",
+  "je souhaite ajouter", "je veux développer", "mettre en place", "implémenter", "cadrer", "cadrage",
+  "challenger", "new feature", "implement", "plan this feature".
 ---
 
 # Cadrer une évolution
 
 ## Quand l'utiliser
-- L'utilisateur décrit une nouvelle fonctionnalité, colle une US ou demande une évolution non triviale.
-- Pas pour une correction simple et claire : dans ce cas, agis directement.
+- L'utilisateur décrit une fonctionnalité ou une évolution, si `cadrage_automatique: activé` et sans
+  `#sans-cadrage` ; ou sur `/cadrer` et `#cadrage`, quelle que soit l'option.
+- Option ou surcharge qui désactive : dis « Cadrage désactivé, je passe au code. » (le contrôle des
+  écarts US reste actif, skill `user-stories`).
 
-## Procédure
-1. **Reformule l'objectif** en 2-3 phrases : qui, quoi, pourquoi. Si tu n'es pas sûr, dis-le.
-2. **Lis le code concerné** (back et front) avant toute proposition. Il te manque un fichier :
-   demande-le plutôt que deviner.
-3. **Décris l'existant** : comment ça marche aujourd'hui (route, service, store, composant), en
-   quelques puces simples.
-4. **Liste les impacts** :
-   - fichiers back à modifier ou créer (modèle, schéma, service, route, migration, tests) ;
-   - fichiers front à modifier ou créer (modèle, service, store, composant, route) ;
-   - effets de bord (autres écrans ou routes qui utilisent le même code, droits, données existantes) ;
-   - fichiers partagés sensibles touchés : signale-les, ils demandent un accord.
-5. **Écris les règles métier explicites**, numérotées `RG-01`, `RG-02`… Vérifie-les contre
-   les règles métier du contexte projet et contre le code ; signale toute contradiction.
-6. **Liste les ambiguïtés et questions ouvertes**, numérotées, chacune avec ta proposition par défaut.
-7. **Propose un plan par étapes** : back d'abord (modèle → migration → schéma → service → route →
-   tests), puis front (modèle → service → store → composant). Chaque étape doit être vérifiable.
-8. **Arrête-toi.** N'écris aucun code avant que l'utilisateur ait répondu aux questions et validé le plan.
+## 1. Classer la demande
+| Niveau | Quand |
+|---|---|
+| **Complet** | Nouvelle fonctionnalité ; nouvelle règle métier ; nouvel écran ou endpoint ; migration ; changement de droits ; impact back ET front ; `#cadrage` ; `/cadrer` |
+| **Léger** | Évolution limitée d'un existant : un seul repo, quelques fichiers, aucune règle métier nouvelle |
+| **Aucun** | Bug à cause claire ; question ; explication ; réponse au relecteur ; livraison ; SQL ponctuel ; style ou texte |
+Annonce le niveau en une ligne. En cas de doute : léger, et propose de passer en complet.
+
+## 2. Cadrage léger (10 lignes max)
+Compréhension, fichiers touchés, écarts US éventuels, questions bloquantes. Termine par « OK pour que
+je code ? » ; un « ok » suffit.
+
+## 3. Cadrage complet
+1. **Sources**, dans cet ordre :
+   - US : références citées, sinon propose les US probables (skill `user-stories`) ;
+   - cadrages existants de la feature (`<feature>/cadrages/`, statut `validé` ou `réalisé`) : ce
+     sont des décisions prises ; ne les contredis pas sans le signaler ;
+   - règles métier du contexte projet ;
+   - code : lis-le avant de proposer ; `git log --oneline origin/<branche cible>..HEAD` ;
+   - la session en cours.
+2. **Contrôle des écarts** avec les US (skill `user-stories`), sauf `#sans-us` ou option désactivée.
+3. **Crée le fichier** à partir de `<racine_specs>/_modeles/cadrage.md` :
+   `<racine_specs>/<feature>/cadrages/<AAAA-MM-JJ>-<sujet>.md` (ou `_hors-feature/cadrages/`),
+   `statut: en_cours`. Montre le chemin avant d'écrire.
+4. **Remplis les 13 sections** : demande, US et écarts, règles, existant, impacts back, impacts front,
+   effets de bord, fichiers non possédés, questions (bloquantes / non bloquantes), décisions, plan par
+   étapes (`[back]` puis `[front]`, chaque étape vérifiable), tests, hors périmètre. Supposition →
+   « Hypothèse à vérifier ».
+5. Garde-fou actif (`garde_fou_cadrage: activé`) : écris
+   `{"statut": "en_cadrage", "cadrage": "<chemin>", "depuis": "<horodatage ISO>"}` dans
+   `~/.gemini/kit/etat-cadrage.json`.
+6. Pose les questions bloquantes, puis termine par : « Je valide ce cadrage et je passe au code ? »
+
+## 4. Validation et développement
+- Seule une validation **du cadrage dans son ensemble** déclenche le code : « validé », « go »,
+  « ok pour le dev », « c'est bon, lance », ou `/cadrage:valider`. Répondre à une question n'est pas
+  valider : mets à jour les sections 9 et 10 et redemande.
+- À la validation : `statut: validé`, section 10 complétée (datée) ; garde-fou actif → état `validé`.
+- Code **étape par étape** : annonce l'étape, réalise-la, vérifie-la, coche-la dans la section 11.
+- Écart au cadrage (fichier imprévu, règle découverte, impossibilité) : **arrête-toi**, expose-le,
+  propose un amendement du cadrage, attends l'accord.
+- Fin : `statut: réalisé` ; garde-fou actif → état `aucun`. Propose l'agent `verificateur-us`
+  (`/us:verifier`), puis `/livrer`. Abandon : `statut: abandonné`, état `aucun`.
+
+## 5. Plusieurs repos
+Un cadrage `repos: [back, front]` est commun : dans une session, réalise **uniquement** les étapes du
+repo courant (`[back]` ou `[front]`), puis dis quelles étapes restent dans l'autre repo. Dans la session
+de l'autre repo, relis le cadrage (`/cadrage:statut`) au lieu d'en refaire un.
 
 ## Règles
-- La logique métier va dans le back. Ne la duplique pas dans le front ; si c'est inévitable,
-  prévois un fichier JSON de cas partagé lu par les tests des deux côtés.
-- Vrai choix de conception : 2 ou 3 options maximum, ce que chacune implique, une recommandation.
-  Quand l'utilisateur tranche, applique exactement son choix.
-- Toute supposition (nom de champ, valeur d'enum, signature) est écrite « Hypothèse à vérifier ».
-- Préfère des ajouts non invasifs (nouvelle méthode, paramètre nommé optionnel) à la modification
-  d'une méthode utilisée ailleurs.
-- Les droits se décident côté back (fonction de permission dédiée) ; le front masque seulement les
-  entrées non autorisées.
+- Aucun code avant validation explicite (complet) ou « ok » (léger).
+- Logique métier côté back ; droits décidés côté back, le front masque seulement.
+- Préfère les ajouts non invasifs ; fichiers non possédés → section 8, accord obligatoire.
+- Vrai choix de conception : 2 ou 3 options, une recommandation.
 
 ## Pièges connus
-- Oublier les « pièges fréquents » listés dans le contexte du projet : relis-les à chaque cadrage.
-- Oublier les droits : qui peut faire quoi, selon quel statut, et ce que voit un utilisateur refusé.
-- Oublier les données existantes : une nouvelle colonne obligatoire, un renommage, une règle plus
-  stricte s'appliquent aussi aux lignes déjà en base (migration, valeur par défaut, reprise).
-- Oublier les écrans ou routes qui réutilisent le code modifié (cherche les usages).
-- Oublier les conversions d'unités ou de formats entre base, API et écran.
+- Prendre une réponse à une sous-question pour une validation.
+- Oublier les cadrages antérieurs de la feature, ou les écarts déjà acceptés.
+- Oublier les données existantes (migration, valeurs par défaut) et les écrans qui réutilisent le code.
+- Réaliser dans un repo les étapes de l'autre.
 
 ## Ce qu'il faut rendre
-```
-## Objectif
-## Existant
-## Impacts
-### Back
-### Front
-### Effets de bord
-## Règles de gestion (RG-01…)
-## Questions ouvertes (avec proposition par défaut)
-## Plan par étapes
-```
-Termine par : « Je n'écris pas de code avant ta validation. »
-
-## Fichiers de référence
-- `references/modele-us.md` : lis-le quand l'utilisateur demande une US consolidée, des critères
-  d'acceptation ou du Gherkin, ou quand il faut rédiger la spécification finale.
+- Complet : chemin du fichier de cadrage, résumé des sections 2, 9 et 11, puis la question de validation.
+- Léger : les 10 lignes et « OK pour que je code ? ».
+- Modèle d'US (pour rédiger une US) : `<racine_specs>/_modeles/user-story.md`.
