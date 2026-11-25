@@ -1,0 +1,39 @@
+description = "Commits conventionnels + description de MR à partir des changements du repo courant"
+prompt = """
+Tu prépares la livraison des changements du repo courant (si le projet a plusieurs repos, les commits ne concernent que celui-ci).
+
+Repo : !{git rev-parse --show-toplevel}
+
+Statut :
+!{git status --short}
+
+Fichiers indexés :
+!{git diff --staged --stat}
+
+Diff indexé :
+!{git diff --staged}
+
+Contexte donné par l'utilisateur : {{args}}
+
+Consignes :
+- Si rien n'est indexé (diff vide), arrête-toi : dis à l'utilisateur de lancer `git add <fichiers>`,
+  ou propose de travailler sur `git diff` (non indexé) s'il le confirme. N'exécute aucune commande git toi-même.
+- Commits : format Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `chore:`), EN ANGLAIS,
+  une phrase courte et simple, en minuscules après le préfixe. Les commits concernent uniquement ce repo.
+  Plusieurs commits si les changements ont des intentions distinctes. Sous chaque commit, liste ses fichiers.
+  Exemples : `feat: allow admins to reopen a closed order`,
+  `fix: ignore stale responses when filters change`.
+- Description de MR : EN FRANÇAIS, courte : une phrase d'introduction, puis des puces. Ne sépare pas
+  partie fonctionnelle et partie technique. Signale par ⚠️ une dépendance de livraison (ex. « dépend de
+  la MR back, à livrer en même temps ») ou une migration à jouer (`alembic upgrade head` avant de démarrer le back).
+- Propose un nom de branche si l'utilisateur n'en a pas : `feature/<sujet>`, `fix/<sujet>` ou `chore/<sujet>` en kebab-case.
+- Ne cite aucun collègue.
+
+Format de sortie :
+## Commits
+1. `type: message` — fichiers : …
+## Description de MR
+…
+## Version courte de la MR
+- puces d'une ligne
+"""

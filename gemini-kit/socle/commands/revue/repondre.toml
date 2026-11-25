@@ -1,0 +1,22 @@
+description = "Analyser un commentaire de relecteur, corriger et proposer une réponse au thread"
+prompt = """
+Tu traites un retour de relecteur sur une merge request. Applique la procédure du
+skill traiter-revue-mr (active-le).
+
+Commentaire(s) du relecteur :
+{{args}}
+
+Rappels :
+- Lis le code visé avant de juger. Verdict en une phrase (fondé / partiellement / choix à défendre)
+  et gravité (bloquant / important / mineur).
+- Plusieurs commentaires : tableau récapitulatif puis ordre de traitement.
+- Correction minimale : seulement ce qui est demandé ; le reste dans « À signaler (non corrigé) ».
+- Ne modifie pas un fichier partagé non possédé sans accord explicite.
+- Dis exactement ce qui a été vérifié (ou « non vérifié » + commande).
+- Réponse au thread : courte, cordiale, commence par reconnaître (« Bien vu », « Corrigé »,
+  « Oui, c'est volontaire ») ; si le choix est maintenu, raison en 1-2 phrases puis alternative
+  laissée à la décision du relecteur. Ne cite personne par son nom.
+- Commit `fix:` en anglais, en minuscules, avec la liste des fichiers.
+
+Format de sortie : Verdict / Gravité, Correction, Vérification, Réponse au thread, Commit.
+"""

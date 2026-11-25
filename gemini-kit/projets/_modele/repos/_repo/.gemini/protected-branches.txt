@@ -1,0 +1,3 @@
+# Branches partagées de ce repo, en plus de main, master et develop (une par ligne).
+# Exemple :
+# release

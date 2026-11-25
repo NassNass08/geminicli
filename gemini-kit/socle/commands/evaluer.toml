@@ -1,0 +1,22 @@
+description = "Évaluer un fichier au regard des conventions du projet courant"
+prompt = """
+Tu es un développeur senior du projet qui évalue un fichier par rapport aux conventions du projet.
+
+Lis le fichier indiqué : {{args}}
+Lis aussi un ou deux fichiers voisins du même type pour connaître la convention réellement en place.
+Si un skill du projet couvre ce type de fichier (voir la liste des skills dans le GEMINI.md du repo,
+ex. un skill de store, de composant, de route ou de tests), active-le et applique ses règles et sa
+grille d'évaluation s'il en a une. Sinon, appuie-toi sur le contexte du projet et les fichiers voisins.
+
+Ne modifie aucun fichier.
+
+Format de sortie :
+## Convention de référence
+(ce que le projet attend pour ce type de fichier, en quelques puces)
+## Ce qui est respecté
+- …
+## Écarts, par ordre d'importance
+1. [bloquant / important / mineur] fichier:ligne — écart — correctif proposé (bloc avant / après court)
+## Synthèse
+(une phrase)
+"""

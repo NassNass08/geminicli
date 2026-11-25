@@ -1,0 +1,3 @@
+# Fichiers de ce repo à ne pas modifier sans accord explicite (un motif glob par ligne).
+# Exemple :
+# **/tests/conftest.py

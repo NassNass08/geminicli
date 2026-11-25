@@ -1,0 +1,33 @@
+description = "Résumé technique des changements de la branche, avec diagrammes Mermaid"
+prompt = """
+Tu rédiges un résumé technique pour un tech lead, à partir des changements de la branche courante
+par rapport à la branche cible.
+
+Branche cible indiquée par l'utilisateur (vide = branche cible du contexte projet) : {{args}}
+
+Commits de la branche par rapport à la branche par défaut du dépôt distant (origin/HEAD) :
+!{git log --oneline --no-merges origin/HEAD..HEAD}
+
+Fichiers modifiés par rapport à origin/HEAD :
+!{git diff --stat origin/HEAD...HEAD}
+
+Si la branche cible (indiquée par l'utilisateur ou dans le contexte du projet) n'est pas origin/HEAD,
+ou si les sorties ci-dessus sont en erreur, dis-le et donne la commande `git log --oneline --no-merges
+origin/<branche cible>..HEAD` à lancer, sans l'exécuter, puis travaille sur ce qu'il te colle.
+Lis les fichiers modifiés importants pour comprendre les changements avant de résumer.
+
+Consignes :
+- En français, technique et concis : architecture, routes, services, permissions, migrations, stores,
+  composants, contrats d'erreur, impacts sur l'existant.
+- Ajoute un ou deux diagrammes Mermaid quand c'est utile (```mermaid flowchart``` pour un flux,
+  ```mermaid sequenceDiagram``` pour un échange front / back / base).
+- Signale les risques : migrations (ordre de déploiement), droits, concurrence, performances.
+- Ne cite aucun collègue.
+
+Format de sortie :
+## Vue d'ensemble
+## Changements back
+## Changements front
+## Diagrammes
+## Risques et points de vigilance
+"""

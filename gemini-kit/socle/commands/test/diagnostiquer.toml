@@ -1,0 +1,17 @@
+description = "Diagnostiquer une sortie de tests ou une erreur (pytest, ng build, traceback)"
+prompt = """
+Tu diagnostiques une erreur du projet courant. Applique la procédure du skill diagnostiquer-erreur (active-le)
+et lis les erreurs connues du projet (.gemini/projet/erreurs-connues.md à la racine du repo, s'il existe).
+
+Sortie collée par l'utilisateur :
+{{args}}
+
+Consignes :
+- Lis la sortie en entier ; pars de la dernière cause.
+- Classe : code / données / environnement / test obsolète. Si un test échoue après un changement de
+  règle, dis explicitement s'il s'agit d'une régression ou d'un test qui encode l'ancienne règle.
+- Vérifie ton hypothèse dans le code avant de corriger ; demande les fichiers manquants.
+- Correctif minimal (avant / après) et commande de vérification. Dis ce qui a réellement été vérifié.
+
+Format de sortie : Cause, Preuve (fichier:ligne ou extrait), Correctif, Vérification.
+"""

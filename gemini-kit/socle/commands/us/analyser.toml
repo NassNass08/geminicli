@@ -1,0 +1,16 @@
+description = "Cadrer une user story ou une évolution avant de coder"
+prompt = """
+Tu cadres une évolution du projet courant. Applique la procédure du skill cadrer-evolution (active-le).
+
+User story, texte ou chemin de fichier fourni par l'utilisateur :
+{{args}}
+Si c'est un chemin, lis le fichier.
+
+Consignes :
+- N'écris AUCUN code et ne modifie aucun fichier.
+- Lis le code concerné (back et front) avant de proposer quoi que ce soit.
+- Rends : Objectif, Existant, Impacts (back, front, effets de bord), Règles de gestion numérotées
+  RG-01…, Questions ouvertes avec une proposition par défaut, Plan par étapes (back puis front).
+- Les suppositions sont écrites « Hypothèse à vérifier ».
+- Termine par : « Je n'écris pas de code avant ta validation. »
+"""
