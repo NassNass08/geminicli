@@ -1,4 +1,4 @@
-# Journal des versions du kit
+# Journal des versions du Kit PAD
 
 Versionnage sémantique (`version` de `gemini-extension.json`, tags `vX.Y.Z`) :
 - **MAJEUR** : une action manuelle est nécessaire dans les données locales ou dans le projet ;
@@ -14,8 +14,8 @@ Chaque version a une rubrique **« À faire à la mise à jour »**, obligatoire
 - Depuis l'ancienne installation (`install.py`) : suivre « Migrer depuis l'ancienne installation » du
   README (suppression des anciens fichiers, puis clone).
 ### Ajouté
-- Le dépôt est une extension Gemini CLI (`kit-dev`) : installation par `git clone` dans
-  `%USERPROFILE%\.gemini\extensions\kit-dev`, mise à jour par `git pull`.
+- Le dépôt est l'extension Gemini CLI de l'équipe PAD (`kit-pad`, « Kit PAD ») : installation par `git clone` dans
+  `%USERPROFILE%\.gemini\extensions\kit-pad`, mise à jour par `git pull`.
 - Skills `standards-front` (règles F-01 à F-60) et `standards-back` (règles B-01 à B-51), activés avant
   tout travail sur du code ; ligne « Standards techniques » dans le `GEMINI.md` de chaque repo.
 - Commandes `/kit:version` et `/kit:verifier` (contrôle de l'installation en lecture seule).

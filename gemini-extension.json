@@ -1,6 +1,6 @@
 {
-  "name": "kit-dev",
+  "name": "kit-pad",
   "version": "1.0.0",
-  "description": "Méthode de travail, cadrage, User Stories, standards techniques et garde-fous pour Gemini CLI.",
+  "description": "Kit PAD : méthode de travail, cadrage, User Stories, standards techniques et garde-fous pour Gemini CLI.",
   "contextFileName": "GEMINI.md"
 }

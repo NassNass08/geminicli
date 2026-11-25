@@ -1,4 +1,4 @@
-# Maintenance du kit
+# Maintenance du Kit PAD
 
 Pour le mainteneur du kit. L'utilisateur, lui, lit le [README](README.md).
 
@@ -7,7 +7,7 @@ Pour le mainteneur du kit. L'utilisateur, lui, lit le [README](README.md).
 
   | Zone | Où | Qui la modifie |
   |---|---|---|
-  | Code du kit | `%USERPROFILE%\.gemini\extensions\kit-dev\` (le clone de ce dépôt) | le mainteneur, par une version ; `git pull` sur les postes |
+  | Code du kit | `%USERPROFILE%\.gemini\extensions\kit-pad\` (le clone de ce dépôt) | le mainteneur, par une version ; `git pull` sur les postes |
   | Données locales | `%USERPROFILE%\.gemini\kit\`, `GEMINI.md`, `settings.json` | l'utilisateur ; jamais une mise à jour |
   | Projet | chaque repo (`GEMINI.md`, `.gemini\…`) et le dossier des US | l'utilisateur ou l'équipe du projet |
 
@@ -50,7 +50,7 @@ suite avec `/kit:version maj`.
 
 ## 5. Tester sur un poste avant de taguer
 Dans un dossier de test, pas sur le clone de travail :
-1. Clone frais de la branche à publier dans `%USERPROFILE%\.gemini\extensions\kit-dev` (après avoir mis
+1. Clone frais de la branche à publier dans `%USERPROFILE%\.gemini\extensions\kit-pad` (après avoir mis
    l'ancien de côté), relance de Gemini, `/extensions list`.
 2. `/kit:verifier` dans un repo de test : aucun KO.
 3. Une demande de fonctionnalité : cadrage déclenché, standard activé.
@@ -65,12 +65,12 @@ Dans un dossier de test, pas sur le clone de travail :
 
 ## 7. Revenir à une version (côté développeur)
 ```
-git -C "%USERPROFILE%\.gemini\extensions\kit-dev" checkout vX.Y.Z
+git -C "%USERPROFILE%\.gemini\extensions\kit-pad" checkout vX.Y.Z
 ```
 Puis relancer Gemini. Revenir à la dernière version :
 ```
-git -C "%USERPROFILE%\.gemini\extensions\kit-dev" checkout main
-git -C "%USERPROFILE%\.gemini\extensions\kit-dev" pull
+git -C "%USERPROFILE%\.gemini\extensions\kit-pad" checkout main
+git -C "%USERPROFILE%\.gemini\extensions\kit-pad" pull
 ```
 
 ## 8. Budgets

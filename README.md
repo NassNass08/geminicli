@@ -1,6 +1,6 @@
-# Kit Gemini CLI (`kit-dev`)
+# Kit PAD (`kit-pad`)
 
-Une extension qui fait travailler **Gemini CLI** comme un développeur rigoureux de ton équipe :
+L'extension Gemini CLI de l'équipe de développement **PAD** : elle fait travailler **Gemini CLI** comme un développeur rigoureux de ton équipe :
 
 - il **cadre** chaque fonctionnalité avant de coder, et attend ta validation ;
 - il **connaît ton projet** (métier, stack, conventions, fichiers à ne pas toucher) ;
@@ -58,7 +58,7 @@ Tu as déjà utilisé l'ancienne installation du kit (fichiers copiés dans `.ge
 
 ### 1.2 Cloner l'extension
 ```powershell
-git clone <URL_DU_DEPOT_KIT> "$env:USERPROFILE\.gemini\extensions\kit-dev"
+git clone <URL_DU_DEPOT_KIT> "$env:USERPROFILE\.gemini\extensions\kit-pad"
 ```
 Ce dossier est le **code du kit** : ne le modifie jamais à la main (sinon `git pull` entre en conflit).
 
@@ -69,12 +69,12 @@ Ce dossier est le **code du kit** : ne le modifie jamais à la main (sinon `git 
 Tes réglages personnels vivent hors du clone, dans `%USERPROFILE%\.gemini\kit\` : une mise à jour du kit
 n'y touche jamais. Copie les modèles **sans écraser** ce qui existe déjà :
 ```powershell
-robocopy "$env:USERPROFILE\.gemini\extensions\kit-dev\modeles\donnees-locales\kit" "$env:USERPROFILE\.gemini\kit" /E /XC /XN /XO
+robocopy "$env:USERPROFILE\.gemini\extensions\kit-pad\modeles\donnees-locales\kit" "$env:USERPROFILE\.gemini\kit" /E /XC /XN /XO
 ```
 Puis ton fichier de contexte personnel `%USERPROFILE%\.gemini\GEMINI.md` :
 - **il n'existe pas** : copie le modèle
   ```powershell
-  Copy-Item "$env:USERPROFILE\.gemini\extensions\kit-dev\modeles\donnees-locales\GEMINI.md.modele" "$env:USERPROFILE\.gemini\GEMINI.md"
+  Copy-Item "$env:USERPROFILE\.gemini\extensions\kit-pad\modeles\donnees-locales\GEMINI.md.modele" "$env:USERPROFILE\.gemini\GEMINI.md"
   ```
 - **il existe déjà** : ne le remplace pas, **ajoute** simplement cette ligne à la fin :
   ```
@@ -89,7 +89,7 @@ Gemini ne lit que les dossiers de son espace de travail. Ouvre `%USERPROFILE%\.g
   "context": {
     "includeDirectories": [
       "C:/Users/<TON_LOGIN>/.gemini/kit",
-      "C:/Users/<TON_LOGIN>/.gemini/extensions/kit-dev"
+      "C:/Users/<TON_LOGIN>/.gemini/extensions/kit-pad"
     ]
   }
 }
@@ -102,7 +102,7 @@ Ferme et relance `gemini`, puis :
 
 | Commande | Résultat attendu |
 |---|---|
-| `/extensions list` | `kit-dev (1.0.0)`, activée |
+| `/extensions list` | `kit-pad (1.0.0)`, activée |
 | `/skills list` | 6 skills : `cadrer-evolution`, `user-stories`, `traiter-revue-mr`, `diagnostiquer-erreur`, `standards-front`, `standards-back` |
 | `/commands list` | 17 commandes (`/cadrer`, `/us:lister`, `/livrer`, `/kit:verifier`…) |
 | `/hooks panel` | 5 hooks : `kit-protect-files`, `kit-gate-cadrage`, `kit-guard-git-push`, `kit-lint-python`, `kit-verifier-version` |
@@ -115,7 +115,7 @@ Ferme et relance `gemini`, puis :
 
 Une fois par repo. Le kit ne contient aucun projet rempli : tu pars des modèles de `modeles\projet\`.
 Dans les commandes, `<repo>` est le dossier du repo (ex. `C:\dev\mon-projet\mon-api`) et `<kit>` est
-`$env:USERPROFILE\.gemini\extensions\kit-dev`.
+`$env:USERPROFILE\.gemini\extensions\kit-pad`.
 
 1. **Copier les modèles à la racine du repo**, sans écraser l'existant, puis renommer le `GEMINI.md` :
    ```powershell
@@ -377,13 +377,13 @@ supprimer un X ? », « quelle commande lance les tests ? »). Les réponses doi
   en premier. `/kit:version maj` rafraîchit sans attendre le lendemain.
 - **Mettre à jour** :
   ```powershell
-  git -C "$env:USERPROFILE\.gemini\extensions\kit-dev" pull
+  git -C "$env:USERPROFILE\.gemini\extensions\kit-pad" pull
   ```
   Lis la rubrique **« À faire à la mise à jour »** de la version dans [CHANGELOG.md](CHANGELOG.md),
   applique-la (le plus souvent : rien), puis relance Gemini.
 - **Revenir à une version précédente** :
   ```powershell
-  git -C "$env:USERPROFILE\.gemini\extensions\kit-dev" checkout v1.0.0
+  git -C "$env:USERPROFILE\.gemini\extensions\kit-pad" checkout v1.0.0
   ```
   Revenir à la dernière : `checkout main` puis `pull`.
 - **Ne modifie jamais le clone** : une amélioration se propose au mainteneur. Tes réglages, tes projets
@@ -444,13 +444,13 @@ Les hooks lisent les options à chaque appel : un changement prend effet tout de
 
 | Zone | Emplacement | Contenu | À la mise à jour du kit |
 |---|---|---|---|
-| **Code du kit** | `%USERPROFILE%\.gemini\extensions\kit-dev\` | méthode, commandes, skills, agents, hooks, standards, modèles | `git pull` ; jamais modifié à la main |
+| **Code du kit** | `%USERPROFILE%\.gemini\extensions\kit-pad\` | méthode, commandes, skills, agents, hooks, standards, modèles | `git pull` ; jamais modifié à la main |
 | **Données locales** | `%USERPROFILE%\.gemini\kit\`, `%USERPROFILE%\.gemini\GEMINI.md`, `%USERPROFILE%\.gemini\settings.json` | options, état du cadrage, listes protégées personnelles, cache de version | jamais touché |
 | **Projet** | chaque repo (`GEMINI.md`, `.gemini\…`) + dossier des US à côté des repos | contexte, règles métier, US, cadrages | jamais touché |
 
 ### 8.5 Arborescence du dépôt
 ```
-kit-dev\
+kit-pad\
 ├── gemini-extension.json      manifeste de l'extension (nom, version)
 ├── GEMINI.md                  méthode de travail, chargée à chaque message
 ├── README.md  CHANGELOG.md  MAINTENANCE.md  RECETTE.md
@@ -471,8 +471,8 @@ kit-dev\
 
 | Symptôme | Solution |
 |---|---|
-| `kit-dev` absent de `/extensions list` | Vérifie le chemin exact `%USERPROFILE%\.gemini\extensions\kit-dev\gemini-extension.json`, puis relance Gemini |
-| Commandes en double, ou préfixées `/kit-dev.` | Restes de l'ancienne installation : [section 10](#10-migrer-depuis-lancienne-installation) ; `/kit:verifier` les liste |
+| `kit-pad` absent de `/extensions list` | Vérifie le chemin exact `%USERPROFILE%\.gemini\extensions\kit-pad\gemini-extension.json`, puis relance Gemini |
+| Commandes en double, ou préfixées `/kit-pad.` | Restes de l'ancienne installation : [section 10](#10-migrer-depuis-lancienne-installation) ; `/kit:verifier` les liste |
 | Un hook échoue avec « python introuvable » | Installe Python 3 ou ajoute-le au PATH, puis relance Gemini ; si seul `py` existe, signale-le au mainteneur |
 | `python` ouvre le Microsoft Store | Paramètres → Applications → Alias d'exécution : désactive « python.exe » |
 | Le message de nouvelle version ne s'affiche jamais | Option `verification_version` activée ? Accès au GitLab depuis le poste (`git -C <kit> fetch`) ? Sinon `/kit:version maj` |
@@ -507,7 +507,7 @@ cette migration, les commandes et les hooks existeraient en double.
 3. **Remplacer** `%USERPROFILE%\.gemini\GEMINI.md` (c'était la copie de l'ancien socle) par le contenu de
    `modeles\donnees-locales\GEMINI.md.modele`, après avoir récupéré tes éventuels ajouts personnels.
 4. **Dans `settings.json`** : supprimer les hooks dont le `name` commence par `kit-` (bloc `hooks`).
-   Garder `context.includeDirectories` et y ajouter `C:/Users/<TON_LOGIN>/.gemini/extensions/kit-dev`.
+   Garder `context.includeDirectories` et y ajouter `C:/Users/<TON_LOGIN>/.gemini/extensions/kit-pad`.
 5. **Garder** `kit\options.md` (en y ajoutant `- lint_python: désactivé` et
    `- verification_version: activé`), `kit\etat-cadrage.json` et `kit\racines-specs.txt`. Si tu avais
    ajouté des motifs dans les anciennes listes `hooks\protected-*.txt`, déplace-les dans
@@ -539,7 +539,7 @@ l'extension exécuté (`${extensionPath}`, `${/}`, matcher `startup`). À confir
 - l'affichage du message `systemMessage` au démarrage ;
 - l'ordre de chargement du `GEMINI.md` de l'extension et du `GEMINI.md` personnel ;
 - `context.includeDirectories` lu depuis `~/.gemini/settings.json`, pour l'extension comme pour les US ;
-- le comportement exact en cas de commande en double (préfixe `/kit-dev.` d'après la documentation).
+- le comportement exact en cas de commande en double (préfixe `/kit-pad.` d'après la documentation).
 
 ### 11.3 Traçabilité des règles User Stories et cadrage
 

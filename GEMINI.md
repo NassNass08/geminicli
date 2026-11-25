@@ -1,4 +1,4 @@
-# Contexte global — méthode de travail
+# Kit PAD — méthode de travail
 
 ## Profil
 - Développeur full-stack. Windows, PowerShell, VS Code. Réponds en français (sauf messages de commit,
@@ -78,5 +78,5 @@
 
 ## Le kit lui-même
 - Version du kit : lancer `/kit:version` ; contrôle de l'installation : `/kit:verifier`.
-- Ne modifie jamais les fichiers de l'extension (`.gemini/extensions/kit-dev/`) ; une amélioration du kit
+- Ne modifie jamais les fichiers de l'extension (`.gemini/extensions/kit-pad/`) ; une amélioration du kit
   se propose au mainteneur.

@@ -1,4 +1,4 @@
-"""Hook SessionStart : signale une nouvelle version du kit, au plus une vérification par jour.
+"""Hook SessionStart : signale une nouvelle version du Kit PAD, au plus une vérification par jour.
 
 Ne met jamais rien à jour et ne modifie jamais le clone. Toute erreur (réseau, Git absent,
 identifiants) : silence (code 0), détail sur stderr. Cache : ~/.gemini/kit/verification-version.json.
@@ -49,7 +49,7 @@ def message(cache):
     ext = cache["extension"]
     dispo, inst = version_tuple(cache.get("disponible")), version_tuple(cache.get("installee"))
     if dispo and inst and dispo > inst:
-        lignes.append(f"Kit {cache['installee']} installé, {cache['disponible']} disponible : `git pull` dans "
+        lignes.append(f"Kit PAD {cache['installee']} installé, {cache['disponible']} disponible : `git pull` dans "
                       f"`{ext}`, puis relance Gemini. Voir « À faire » dans CHANGELOG.md.")
     if cache.get("clone_modifie"):
         lignes.append(f"Des fichiers du kit ont été modifiés dans `{ext}` : `git pull` risque un conflit. "

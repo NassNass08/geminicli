@@ -13,7 +13,7 @@ Syntaxe : vide = afficher. Plusieurs à la fois possible :
 Étapes :
 1. Lis le fichier et affiche les valeurs actuelles (activé / désactivé). Fichier absent : dis-le et
    propose de le créer à partir de modeles/donnees-locales/kit/options.md de l'extension
-   (~/.gemini/extensions/kit-dev/). Option absente du fichier : affiche sa valeur par défaut et propose
+   (~/.gemini/extensions/kit-pad/). Option absente du fichier : affiche sa valeur par défaut et propose
    d'ajouter la ligne.
 2. Demande de modification : montre l'avant / après des lignes concernées, puis écris après accord.
    Ne change que les lignes demandées.

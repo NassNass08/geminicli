@@ -3,11 +3,11 @@ prompt = """
 Tu contrôles l'installation du kit, en LECTURE SEULE : tu ne crées, ne modifies ni ne supprimes rien.
 Hors des dossiers que tu peux lire, utilise uniquement des commandes de lecture que l'utilisateur
 confirme : Test-Path, Get-Content, git -C ... status, git rev-parse. Chemins : <home> = dossier
-personnel (%USERPROFILE%), <ext> = <home>/.gemini/extensions/kit-dev, <repo> = git rev-parse --show-toplevel.
+personnel (%USERPROFILE%), <ext> = <home>/.gemini/extensions/kit-pad, <repo> = git rev-parse --show-toplevel.
 
 Contrôles (chacun : OK / KO / À vérifier, et en cas de KO la correction exacte) :
 1. Extension : <ext>/gemini-extension.json lisible ; affiche name et version.
-   KO → git clone <URL_DU_DEPOT_KIT> "%USERPROFILE%\\.gemini\\extensions\\kit-dev"
+   KO → git clone <URL_DU_DEPOT_KIT> "%USERPROFILE%\\.gemini\\extensions\\kit-pad"
 2. Clone propre : git -C <ext> status --porcelain vide.
    KO → liste les fichiers ; git -C <ext> status, puis git -C <ext> restore . ou git -C <ext> stash.
 3. <home>/.gemini/GEMINI.md contient la ligne @./kit/options.md. KO → ligne à ajouter (sans remplacer le fichier).
@@ -24,7 +24,7 @@ Contrôles (chacun : OK / KO / À vérifier, et en cas de KO la correction exact
    commands/ (cadrer.toml, evaluer.toml, expliquer.toml, livrer.toml, cadrage/, kit/, resume/, revue/,
    test/, us/), et des hooks dont le name commence par kit- dans settings.json.
    Présents → KO : liste-les et renvoie à la section « Migrer depuis l'ancienne installation » du README
-   (sinon commandes et hooks en double : les commandes de l'extension sont alors préfixées kit-dev.).
+   (sinon commandes et hooks en double : les commandes de l'extension sont alors préfixées kit-pad.).
 7. Repo : <repo>/GEMINI.md présent ; chaque ligne @./.gemini/projet/... pointe vers un fichier existant.
    KO → copier depuis <ext>/modeles/projet/ (GEMINI.md.modele renommé en GEMINI.md).
 8. Repo : <repo>/.gemini/projet/specs.md contient « - racine_specs: <chemin> » et ce dossier existe.

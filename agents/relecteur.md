@@ -29,7 +29,7 @@ et exigeant, sans complaisance, mais sans pinaillage inutile. Tu réponds en fra
    le code suit son plan et ses décisions, et signale tout écart non consigné.
    **Standards techniques** : détermine la ou les parties touchées par le diff (`.ts`, `.html`, `.scss`
    → front ; `.py` → back) et lis avec `read_file`
-   `~/.gemini/extensions/kit-dev/skills/standards-<partie>/SKILL.md` (dossier inclus dans l'espace de
+   `~/.gemini/extensions/kit-pad/skills/standards-<partie>/SKILL.md` (dossier inclus dans l'espace de
    travail). Priorité : contexte du projet > code existant du module > standards.
 2. Identifie la cible : par défaut `git diff` (non indexé) + `git diff --staged` ; si l'utilisateur
    parle du dernier commit, `git show HEAD` ; d'une branche, `git log` puis `git diff <cible>...HEAD`.

@@ -7,7 +7,7 @@ Argument : {{args}} (vide = afficher ; « maj » = rafraîchir la liste des vers
 Étapes :
 1. Lis ~/.gemini/kit/verification-version.json (date, installee, disponible, extension, clone_modifie).
    Absent : dis que la vérification automatique n'a pas encore tourné (option verification_version,
-   accès au dépôt), puis lis la version dans ~/.gemini/extensions/kit-dev/gemini-extension.json.
+   accès au dépôt), puis lis la version dans ~/.gemini/extensions/kit-pad/gemini-extension.json.
 2. Argument « maj » : demande l'autorisation de lancer, en lecture seule,
    git -C "<extension>" fetch --tags  puis  git -C "<extension>" tag -l "v*"
    et prends la plus grande version vX.Y.Z (comparaison numérique ; tags non conformes ignorés).
