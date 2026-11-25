@@ -1,0 +1,45 @@
+description = "Contrôler l'installation du kit sur le poste et dans le repo courant (lecture seule)"
+prompt = """
+Tu contrôles l'installation du kit, en LECTURE SEULE : tu ne crées, ne modifies ni ne supprimes rien.
+Hors des dossiers que tu peux lire, utilise uniquement des commandes de lecture que l'utilisateur
+confirme : Test-Path, Get-Content, git -C ... status, git rev-parse. Chemins : <home> = dossier
+personnel (%USERPROFILE%), <ext> = <home>/.gemini/extensions/kit-dev, <repo> = git rev-parse --show-toplevel.
+
+Contrôles (chacun : OK / KO / À vérifier, et en cas de KO la correction exacte) :
+1. Extension : <ext>/gemini-extension.json lisible ; affiche name et version.
+   KO → git clone <URL_DU_DEPOT_KIT> "%USERPROFILE%\\.gemini\\extensions\\kit-dev"
+2. Clone propre : git -C <ext> status --porcelain vide.
+   KO → liste les fichiers ; git -C <ext> status, puis git -C <ext> restore . ou git -C <ext> stash.
+3. <home>/.gemini/GEMINI.md contient la ligne @./kit/options.md. KO → ligne à ajouter (sans remplacer le fichier).
+4. <home>/.gemini/kit/options.md et etat-cadrage.json présents ; options connues : cadrage_automatique,
+   controle_ecarts_us, garde_fou_cadrage, lint_python, verification_version (valeurs activé / désactivé).
+   KO → copier depuis <ext>/modeles/donnees-locales/kit/, ou ligne d'option à ajouter.
+5. <home>/.gemini/settings.json lisible (JSON valide) ; context.includeDirectories contient
+   <home>/.gemini/kit, <ext> et la racine des US du repo. KO → donne le bloc JSON exact à fusionner,
+   chemins absolus avec des / :
+   "context": { "includeDirectories": ["<home>/.gemini/kit", "<ext>", "<racine_specs>"] }
+6. Restes de l'ancienne installation dans <home>/.gemini/ : skills/cadrer-evolution,
+   skills/diagnostiquer-erreur, skills/traiter-revue-mr, skills/user-stories, agents/relecteur.md,
+   agents/verificateur-us.md, hooks/*.py, hooks/protected-files.txt, hooks/protected-branches.txt,
+   commands/ (cadrer.toml, evaluer.toml, expliquer.toml, livrer.toml, cadrage/, kit/, resume/, revue/,
+   test/, us/), et des hooks dont le name commence par kit- dans settings.json.
+   Présents → KO : liste-les et renvoie à la section « Migrer depuis l'ancienne installation » du README
+   (sinon commandes et hooks en double : les commandes de l'extension sont alors préfixées kit-dev.).
+7. Repo : <repo>/GEMINI.md présent ; chaque ligne @./.gemini/projet/... pointe vers un fichier existant.
+   KO → copier depuis <ext>/modeles/projet/ (GEMINI.md.modele renommé en GEMINI.md).
+8. Repo : <repo>/.gemini/projet/specs.md contient « - racine_specs: <chemin> » et ce dossier existe.
+   KO → ligne à corriger (chemin absolu avec des /).
+9. Repo : <repo>/.git/info/exclude contient /GEMINI.md et /.gemini/. KO → lignes à ajouter.
+10. Repo : GEMINI.md contient « Standards techniques : front », « back » ou « front, back ».
+    KO → section « Standards techniques » à ajouter (voir <ext>/modeles/projet/GEMINI.md.modele).
+11. Hooks : demande à l'utilisateur de lancer /hooks panel et de confirmer la présence et l'activation
+    de kit-protect-files, kit-gate-cadrage, kit-guard-git-push, kit-lint-python, kit-verifier-version
+    (« À vérifier » tant qu'il n'a pas répondu). Rappelle que python doit être dans le PATH.
+Hors d'un repo Git : fais les contrôles 1 à 6 et 11, et dis que 7 à 10 demandent de lancer Gemini dans un repo.
+
+Format de sortie :
+| Contrôle | Résultat | Correction |
+|---|---|---|
+Puis « Aucun problème détecté. » si tout est OK (hors « À vérifier »), sinon la liste des corrections
+dans l'ordre où les appliquer.
+"""

@@ -1,5 +1,0 @@
-# Branches partagées : aucun push direct (passer par une merge request).
-# Une par ligne. Chaque repo peut en ajouter dans <repo>/.gemini/protected-branches.txt.
-main
-master
-develop

@@ -1,0 +1,3 @@
+# Tes fichiers protégés personnels, valables pour tous les projets (un motif glob par ligne).
+# Ils s'ajoutent à la liste du kit et à celle de chaque repo. Exemple :
+# **/config/secrets.local.py

@@ -1,0 +1,65 @@
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "name": "kit-protect-files",
+            "type": "command",
+            "command": "python \"${extensionPath}${/}hooks${/}protect_files.py\"",
+            "timeout": 10000,
+            "description": "Bloque l'écriture des fichiers protégés (kit, listes personnelles et du repo) et des migrations Alembic existantes."
+          },
+          {
+            "name": "kit-gate-cadrage",
+            "type": "command",
+            "command": "python \"${extensionPath}${/}hooks${/}gate_cadrage.py\"",
+            "timeout": 10000,
+            "description": "Bloque l'écriture de code tant qu'un cadrage est en cours sans validation (option garde_fou_cadrage)."
+          }
+        ]
+      },
+      {
+        "matcher": "run_shell_command",
+        "hooks": [
+          {
+            "name": "kit-guard-git-push",
+            "type": "command",
+            "command": "python \"${extensionPath}${/}hooks${/}guard_git_push.py\"",
+            "timeout": 10000,
+            "description": "Bloque push forcé sans lease, push vers une branche partagée et --no-verify."
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "name": "kit-lint-python",
+            "type": "command",
+            "command": "python \"${extensionPath}${/}hooks${/}lint_python.py\"",
+            "timeout": 40000,
+            "description": "Lance ruff sur le fichier Python modifié, avertissement non bloquant (option lint_python)."
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "name": "kit-verifier-version",
+            "type": "command",
+            "command": "python \"${extensionPath}${/}hooks${/}verifier_version.py\"",
+            "timeout": 15000,
+            "description": "Signale une nouvelle version du kit ou un clone modifié, au plus une fois par jour (option verification_version)."
+          }
+        ]
+      }
+    ]
+  }
+}

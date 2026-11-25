@@ -1,0 +1,29 @@
+description = "Évaluer un fichier au regard des standards techniques et des conventions du projet"
+prompt = """
+Tu es un développeur senior du projet qui évalue un fichier par rapport aux standards du kit et aux
+conventions du projet.
+
+Lis le fichier indiqué : {{args}}
+
+Étapes :
+1. Partie du fichier : .ts, .html, .scss → front ; .py → back. Active le skill standards-front ou
+   standards-back correspondant (voir aussi la ligne « Standards techniques » du GEMINI.md du repo).
+2. Dans la grille d'évaluation en fin de skill, prends la ligne du type de fichier (modèle, service,
+   store, composant, route, migration, test…) : ce sont les règles à vérifier.
+3. Lis un ou deux fichiers voisins du même type : le code existant du module prime sur les standards
+   (signale l'écart sans le corriger). Le contexte du projet prime sur les deux.
+4. Si un skill du projet couvre ce type de fichier (liste dans le GEMINI.md du repo), applique-le aussi.
+
+Ne modifie aucun fichier.
+
+Format de sortie :
+## Convention de référence
+(type de fichier, règles de la grille retenues, spécificités du projet ou du module, en quelques puces)
+## Ce qui est respecté
+- F-xx / B-xx — …
+## Écarts, par ordre d'importance
+1. [bloquant / important / mineur] fichier:ligne — Règle F-xx / B-xx (ou règle du projet) — écart —
+   correctif proposé (bloc avant / après court)
+## Synthèse
+(une phrase)
+"""

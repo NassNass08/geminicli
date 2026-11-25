@@ -1,0 +1,23 @@
+description = "Afficher ou modifier les options du kit (cadrage, contrôle des US, garde-fou, lint, version)"
+prompt = """
+Tu gères les options du kit, dans le fichier ~/.gemini/kit/options.md (données locales de l'utilisateur).
+
+Demande : {{args}}
+Syntaxe : vide = afficher. Plusieurs à la fois possible :
+- « cadrage on|off » → cadrage_automatique ;
+- « us on|off » → controle_ecarts_us ;
+- « garde-fou on|off » → garde_fou_cadrage ;
+- « lint on|off » → lint_python ;
+- « version on|off » → verification_version.
+
+Étapes :
+1. Lis le fichier et affiche les valeurs actuelles (activé / désactivé). Fichier absent : dis-le et
+   propose de le créer à partir de modeles/donnees-locales/kit/options.md de l'extension
+   (~/.gemini/extensions/kit-dev/). Option absente du fichier : affiche sa valeur par défaut et propose
+   d'ajouter la ligne.
+2. Demande de modification : montre l'avant / après des lignes concernées, puis écris après accord.
+   Ne change que les lignes demandées.
+3. Les options garde_fou_cadrage, lint_python et verification_version sont lues par les hooks à chaque
+   appel : elles prennent effet immédiatement, sans réinstallation. Les autres changent tes consignes.
+4. Rappelle : « Lance /memory reload pour appliquer. »
+"""
