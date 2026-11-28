@@ -10,7 +10,7 @@ Fichiers modifiés par rapport à la branche par défaut du dépôt distant (ori
 Commits de la branche :
 !{git log --oneline --no-merges origin/HEAD..HEAD}
 
-Si la branche cible du contexte projet n'est pas origin/HEAD, ou si ces sorties sont en erreur, dis-le
+Si la branche cible du bloc « Kit PAD » du GEMINI.md du repo n'est pas origin/HEAD, ou si ces sorties sont en erreur, dis-le
 et donne la commande git diff --stat origin/<branche cible>...HEAD à lancer, sans l'exécuter.
 
 Délègue la vérification au subagent verificateur-us : transmets-lui les références des US, la liste

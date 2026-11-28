@@ -11,12 +11,12 @@ description: >-
 # Standards techniques — Front (Angular standalone, signals)
 
 <!-- Skill de l'extension : générique à la stack. Ce qui est propre à un projet (chemins réels, noms de
-     services, codes d'erreur, politique de tests) va dans le contexte du projet. -->
+     services, codes d'erreur, politique de tests) va dans le contexte du projet (`GEMINI.md` du repo). -->
 
 ## Mode d'emploi
 - Active ce skill **avant d'écrire, de modifier, d'évaluer ou de relire du code front**, une fois par
-  session : le `GEMINI.md` du repo déclare `Standards techniques : front`.
-- Ordre de priorité : **contexte du projet** > **code existant du module** > **ces standards** > règles
+  session : le bloc « Kit PAD » du `GEMINI.md` du repo déclare `Standards techniques : front`.
+- Ordre de priorité : **contexte du projet** (bloc « Kit PAD » et `GEMINI.md` du repo) > **code existant du module** > **ces standards** > règles
   générales. Si un standard contredit le code en place, suis le code existant pour rester cohérent et
   **signale l'écart** ; ne « corrige » pas l'existant sans qu'on te le demande.
 - Nouveau code : applique ces standards. Code existant : respecte son style (voir F-60).

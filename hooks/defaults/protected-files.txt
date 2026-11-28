@@ -1,14 +1,10 @@
 # Fichiers à ne pas modifier sans accord explicite — valable pour tous les projets (liste du kit).
 # Un motif glob par ligne (insensible à la casse, séparateurs / ou \ acceptés).
-# S'y ajoutent : %USERPROFILE%\.gemini\pad\protected-files.txt (tes ajouts, tous projets) et
-# <repo>\.gemini\protected-files.txt (ce repo).
+# S'y ajoute <repo>\.gemini\protected-files.txt (motifs propres à ce repo).
 # Règle intégrée : les migrations Alembic existantes (**/alembic/versions/*.py) sont protégées.
 
 # Le kit et ses garde-fous : l'agent ne doit jamais les lever lui-même (et le clone reste propre pour git pull).
 **/.gemini/extensions/**
 **/.gemini/settings.json
-**/.gemini/pad/protected-*.txt
 **/.gemini/protected-files.txt
 **/.gemini/protected-branches.txt
-# Ancienne installation (hooks copiés dans .gemini\hooks\) : protégée tant qu'elle n'est pas supprimée.
-**/.gemini/hooks/*

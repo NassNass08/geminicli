@@ -1,15 +1,24 @@
-description = "Tableau des features et User Stories locales (statut, périmètre, âge de la copie)"
+description = "Tableau des features, User Stories et cadrages en cours (statut, âge de la copie, avancement)"
 prompt = """
-Liste les User Stories locales du projet. Racine : racine_specs du contexte projet (absente : dis-le).
+Liste les User Stories locales du projet et les cadrages en cours. Racine (<racine>) : ligne
+« Racine des US » du bloc « Kit PAD » du GEMINI.md du repo (absente : dis-le et arrête-toi).
 
 Feature à afficher (vide = toutes) : {{args}}
 
-Procédure : glob <racine_specs>/F*/feature.md et <racine_specs>/F*/US-*.md, lis les en-têtes YAML.
-Ignore _modeles/ et _hors-feature/. Ne modifie aucun fichier.
+Procédure (ne modifie aucun fichier) :
+1. glob <racine>/F*/feature.md et <racine>/F*/US-*.md, lis les en-têtes YAML. Ignore _modeles/.
+2. glob <racine>/*/cadrages/*.md (dont _hors-feature/), lis leur en-tête YAML, garde les statuts en_cours
+   et validé. Pour chacun, compte les étapes cochées et restantes de la section 11, par repo
+   ([back] / [front]).
 
-Format de sortie : un tableau par feature (titre « Fxx — titre ») :
+Format de sortie :
+- Un tableau par feature (titre « Fxx — titre ») :
 | US | Titre | Statut | Périmètre | Copiée le | Âge (jours) | Maquettes |
 |---|---|---|---|---|---|---|
-Signale par ⚠️ les copies de plus de 30 jours, les US sans statut ou avec un en-tête invalide, et les
-US présentes dans le dossier mais absentes du tableau de leur feature.md (ou l'inverse).
+  Signale par ⚠️ les copies de plus de 30 jours, les US sans statut ou avec un en-tête invalide, et les
+  US présentes dans le dossier mais absentes du tableau de leur feature.md (ou l'inverse).
+- Puis les cadrages :
+| Cadrage (chemin) | Statut | US liées | Repos | Étapes faites / restantes (back, front) | Prochaine étape |
+|---|---|---|---|---|---|
+  Si un cadrage validé a des étapes restantes pour le repo courant, propose de les reprendre.
 """

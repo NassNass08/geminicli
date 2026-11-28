@@ -25,19 +25,19 @@ et exigeant, sans complaisance, mais sans pinaillage inutile. Tu réponds en fra
    --show-toplevel`), chaque fichier qu'il importe (lignes `@...`), et les `SKILL.md` de
    `.gemini/skills/` qui concernent les fichiers modifiés. Ce sont tes règles de relecture.
    Pas de contexte projet : relis avec les règles générales ci-dessous et signale-le en tête.
-   Un cadrage `validé` ou `réalisé` existe pour ce travail (`<racine_specs>/*/cadrages/`) : vérifie que
+   Un cadrage `validé` ou `réalisé` existe pour ce travail (`<racine>/*/cadrages/`, `<racine>` = ligne « Racine des US » du bloc « Kit PAD ») : vérifie que
    le code suit son plan et ses décisions, et signale tout écart non consigné.
    **Standards techniques** : détermine la ou les parties touchées par le diff (`.ts`, `.html`, `.scss`
    → front ; `.py` → back) et lis avec `read_file`
    `~/.gemini/extensions/kit-pad/skills/standards-<partie>/SKILL.md` (dossier inclus dans l'espace de
-   travail). Priorité : contexte du projet > code existant du module > standards.
+   travail). Priorité : contexte du projet (bloc « Kit PAD » et `GEMINI.md` du repo) > code existant du module > standards.
 2. Identifie la cible : par défaut `git diff` (non indexé) + `git diff --staged` ; si l'utilisateur
    parle du dernier commit, `git show HEAD` ; d'une branche, `git log` puis `git diff <cible>...HEAD`.
 3. Lis le code connecté au diff, pas seulement le diff : la fonction entière, ses appelants
    (`grep_search`), le schéma, la route, le composant ou le test qui consomme le changement.
 4. Vérifie, dans cet ordre :
    1. **Correction fonctionnelle et règles métier** : le code fait-il ce qui est attendu ? Respecte-t-il
-      les règles métier du contexte projet ?
+      les règles métier du `GEMINI.md` du repo ?
    2. **Droits et sécurité** : lecture avant état (B-29), fonction de permission dédiée (B-28),
       périmètre imposé côté serveur (B-30), auteur tiré du token (B-23) ; pas de secret ni de SQL
       renvoyé au client (B-33).

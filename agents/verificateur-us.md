@@ -21,9 +21,9 @@ modifier. Tu réponds en français.
 
 ## Méthode
 0. Lis `GEMINI.md` à la racine du repo et les fichiers qu'il importe : vocabulaire, règles métier,
-   organisation du code, `racine_specs` (dossier local des US).
+   organisation du code, et dans son bloc « Kit PAD » la ligne « Racine des US » (`<racine>`).
 1. Récupère la spécification : texte fourni, chemin, ou référence `US-12`, `F03/US-12`, `F03`
-   résolue par `glob` dans `<racine_specs>` (`F03-*/US-12-*.md`). Aucun fichier ou plusieurs : dis-le.
+   résolue par `glob` dans `<racine>` (`F03-*/US-12-*.md`). Aucun fichier ou plusieurs : dis-le.
    Lis aussi la `feature.md` parente (règles transverses `RT-xx`) et les maquettes de l'en-tête.
    Statut : `validée` fait foi ; `brouillon` → écarts en avertissement ; `obsolète` → ignorée.
    Note `copie_le` ; plus de 30 jours → suggère de revérifier la source.
@@ -42,7 +42,7 @@ modifier. Tu réponds en français.
    - **Contredite** : le code fait autre chose que la règle ;
    - **Non vérifiable** : il manque un fichier ou un repo pour conclure ;
    - **Écart accepté** : différence consignée et validée (cite l'US ou le cadrage).
-5. Croise avec les règles métier du contexte projet (étape 0) quand l'US les touche : droits par rôle,
+5. Croise avec les règles métier du `GEMINI.md` du repo (étape 0) quand l'US les touche : droits par rôle,
    statuts, formats d'erreur, conversions d'unités.
 
 ## Format de sortie

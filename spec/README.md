@@ -1,12 +1,14 @@
 # Dossier des spécifications (User Stories)
 
 Ce dossier est la **référence fonctionnelle commune** à tous les repos du projet (back et front). Il est
-placé hors des repos : il n'est jamais commité. Gemini y lit les US, les maquettes et les cadrages.
+placé hors des repos (copié une fois par projet, à côté d'eux) : il n'est jamais commité. Gemini y lit
+les US, les maquettes et les cadrages. Son chemin se déclare dans le bloc « Kit PAD » du `GEMINI.md` de
+chaque repo (ligne « Racine des US ») et dans `context.includeDirectories` de `settings.json`.
 
 ## Arborescence
 
 ```
-specs/
+spec/
 ├── README.md                ce fichier
 ├── _modeles/                feature.md, user-story.md, cadrage.md (à copier)
 ├── F01-<slug-feature>/
@@ -56,10 +58,10 @@ la maquette se contredisent, **le texte prévaut** et l'écart est signalé.
 
 ## Cadrages
 Chaque cadrage complet est enregistré dans `<feature>/cadrages/` (modèle `_modeles/cadrage.md`) avec un
-statut `en_cours → validé → réalisé` (ou `abandonné`). Ce sont les décisions durables du projet : Gemini
+statut `en_cours → validé → réalisé` (ou `abandonné`), créé par `/cadrer`. Ce sont les décisions durables du projet : Gemini
 les relit avant tout nouveau cadrage de la même feature.
 
 ## Commandes utiles
 `/us:lister [Fxx]`, `/us:nouvelle`, `/us:analyser <US>`, `/us:verifier <références>`, `/cadrer <demande>`,
-`/cadrage:valider`, `/cadrage:statut`, `/pad:options`.
-Dans un prompt : `#sans-cadrage`, `#sans-us`, `#cadrage` pour changer le comportement d'une seule demande.
+`/cadrage:valider`. `/us:lister` montre aussi les cadrages en cours et validés, avec leur avancement.
+Le cadrage et le contrôle des écarts ne se font que sur commande (ou demande explicite).

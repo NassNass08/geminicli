@@ -12,7 +12,7 @@ description: >-
 # User Stories locales
 
 ## Où sont les US
-- Racine : `racine_specs` dans le contexte du projet (fichier `.gemini/projet/specs.md` du repo).
+- Racine (`<racine>`) : ligne « Racine des US » du bloc « Kit PAD » du `GEMINI.md` du repo.
   Absente : dis-le, demande le chemin ; ne cherche pas au hasard sur le disque.
 - Arborescence : `F<NN>-<slug>/feature.md`, `F<NN>-<slug>/US-<NN>-<slug>.md`, `maquettes/`, `cadrages/`.
   Mode d'emploi : `<racine>/README.md` ; modèles : `<racine>/_modeles/`.
@@ -42,8 +42,12 @@ description: >-
   (accessibilité, variables de style).
 
 ## Contrôle des écarts
-Actif si `controle_ecarts_us: activé` (contexte global) et sans `#sans-us` dans la demande ; option
-désactivée → dis-le en une ligne. À faire **avant de coder**, dans le cadrage ou seul.
+À exécuter **uniquement** quand il est appelé par `/cadrer`, `/us:analyser`, `/us:verifier`, ou sur
+demande explicite (« challenge cette US », « vérifie les écarts »). Jamais de toi-même avant de coder.
+
+**US citée dans une demande ordinaire** (« implémente F03/US-12 ») : lis-la (avec sa feature et ses
+maquettes) et suis-la, sans tableau d'écarts. Si la demande la contredit franchement, dis-le en **une
+ligne** avant de coder, puis code ce qui est demandé.
 1. Liste les RG, RT et CA des US concernées (statut `validée`, puis `brouillon` en avertissement).
 2. Exclus les écarts déjà acceptés : section « Écarts acceptés » de l'US et cadrages `validé` ou
    `réalisé` de la feature (`<feature>/cadrages/`).

@@ -12,7 +12,7 @@ Vérifie :
 - ambiguïtés : seuils et opérateurs, termes non définis dans le glossaire, « etc. » ;
 - testabilité : chaque RG est-elle une phrase vérifiable ? chaque CA est-il un Gherkin exécutable ?
 - contradictions : avec les autres US de la feature, les règles transverses, les maquettes, les règles
-  métier du contexte projet et le code existant (lis-le ; cite fichier:ligne) ;
+  métier du GEMINI.md du repo et le code existant (lis-le ; cite fichier:ligne) ;
 - fraîcheur : copie_le et statut.
 
 Format de sortie :

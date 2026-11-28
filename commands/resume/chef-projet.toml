@@ -3,7 +3,7 @@ prompt = """
 Tu rédiges un résumé pour un chef de projet, non technique, à partir des changements de la branche
 courante par rapport à la branche cible.
 
-Branche cible indiquée par l'utilisateur (vide = branche cible du contexte projet) : {{args}}
+Branche cible indiquée par l'utilisateur (vide = branche cible du bloc « Kit PAD ») : {{args}}
 
 Commits de la branche par rapport à la branche par défaut du dépôt distant (origin/HEAD) :
 !{git log --oneline --no-merges origin/HEAD..HEAD}
@@ -11,7 +11,7 @@ Commits de la branche par rapport à la branche par défaut du dépôt distant (
 Fichiers modifiés par rapport à origin/HEAD :
 !{git diff --stat origin/HEAD...HEAD}
 
-Si la branche cible (indiquée par l'utilisateur ou dans le contexte du projet) n'est pas origin/HEAD,
+Si la branche cible (indiquée par l'utilisateur ou dans le bloc « Kit PAD ») n'est pas origin/HEAD,
 ou si les sorties ci-dessus sont en erreur, dis-le et donne la commande `git log --oneline --no-merges
 origin/<branche cible>..HEAD` à lancer, sans l'exécuter, puis travaille sur ce qu'il te colle.
 

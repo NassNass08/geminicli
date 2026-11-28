@@ -1,8 +1,7 @@
 """Fonctions partagées par les hooks du kit (bibliothèque standard uniquement).
 
-Trois zones : le code du kit (EXTENSION, le clone), les données locales (KIT_LOCAL, jamais touchées par
-une mise à jour) et le projet (dans chaque repo). Les hooks ne lisent les données locales que dans
-KIT_LOCAL, jamais à côté de leur script.
+Deux zones : le code du kit (EXTENSION, le clone, jamais modifié à la main) et le projet (chaque repo :
+GEMINI.md, .gemini/protected-files.txt, .gemini/protected-branches.txt). Aucune donnée locale sur le poste.
 """
 import fnmatch
 import json
@@ -10,18 +9,8 @@ import os
 import sys
 from pathlib import Path
 
-GEMINI_HOME = Path.home() / ".gemini"
-KIT_LOCAL = GEMINI_HOME / "pad"
 EXTENSION = Path(__file__).resolve().parent.parent
 DEFAULTS = EXTENSION / "hooks" / "defaults"
-
-OPTIONS_PAR_DEFAUT = {
-    "cadrage_automatique": "activé",
-    "controle_ecarts_us": "activé",
-    "garde_fou_cadrage": "désactivé",
-    "lint_python": "désactivé",
-    "verification_version": "activé",
-}
 
 
 def init_utf8():
@@ -48,23 +37,6 @@ def bloquer(message):
     sys.exit(2)
 
 
-def lire_options():
-    """Options de KIT_LOCAL/options.md (lignes « - nom: valeur »), complétées par les valeurs par défaut."""
-    options = dict(OPTIONS_PAR_DEFAUT)
-    try:
-        for ligne in (KIT_LOCAL / "options.md").read_text(encoding="utf-8-sig").splitlines():
-            ligne = ligne.strip()
-            if ligne.startswith("- ") and ":" in ligne:
-                nom, valeur = ligne[2:].split(":", 1)
-                options[nom.strip()] = valeur.strip().lower()
-    except OSError:
-        pass
-    return options
-
-
-def option_active(nom, defaut=None):
-    valeur = lire_options().get(nom, defaut if defaut is not None else OPTIONS_PAR_DEFAUT.get(nom, ""))
-    return valeur.startswith("activ")
 
 
 def lire_entree():
@@ -108,10 +80,6 @@ def racine_repo(depart):
             return d
     return None
 
-
-def dossier_projet(data):
-    """Dossier du projet courant : GEMINI_PROJECT_DIR, sinon cwd de l'appel."""
-    return os.environ.get("GEMINI_PROJECT_DIR") or (data or {}).get("cwd") or os.getcwd()
 
 
 def normaliser(path):

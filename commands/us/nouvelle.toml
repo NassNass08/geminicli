@@ -7,7 +7,8 @@ Arguments : la feature (Fxx) puis le texte collé :
 {{args}}
 
 Étapes :
-1. Lis <racine_specs>/_modeles/user-story.md et la feature.md de la feature indiquée (absente :
+1. Racine (<racine>) : ligne « Racine des US » du bloc « Kit PAD » du GEMINI.md du repo (absente : demande-la).
+   Lis <racine>/_modeles/user-story.md et la feature.md de la feature indiquée (absente :
    propose de la créer à partir de _modeles/feature.md).
 2. Remplis le modèle avec le texte collé SANS RIEN INVENTER : numérote les règles RG-01… et les
    critères CA-01… (Gherkin Étant donné / Quand / Alors) ; garde l'identifiant de la source s'il existe,
@@ -15,7 +16,7 @@ Arguments : la feature (Fxx) puis le texte collé :
 3. Liste ce qui manque ou est ambigu : seuils ou opérateurs absents (« supérieur » ou « supérieur ou
    égal » ?), rôles non précisés, cas d'erreur non décrits, règles non testables, source et
    version_source à renseigner, maquettes à ajouter.
-4. Montre le chemin proposé (<racine_specs>/<Fxx-slug>/US-<NN>-<slug>.md) et le contenu complet.
+4. Montre le chemin proposé (<racine>/<Fxx-slug>/US-<NN>-<slug>.md) et le contenu complet.
    N'écris qu'après accord. Ne remplace jamais un fichier existant : nom pris → propose un autre nom.
 5. Après écriture, propose d'ajouter l'US au tableau de la feature.md (après accord).
 """

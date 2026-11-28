@@ -11,7 +11,7 @@ Lis le fichier indiqué : {{args}}
 2. Dans la grille d'évaluation en fin de skill, prends la ligne du type de fichier (modèle, service,
    store, composant, route, migration, test…) : ce sont les règles à vérifier.
 3. Lis un ou deux fichiers voisins du même type : le code existant du module prime sur les standards
-   (signale l'écart sans le corriger). Le contexte du projet prime sur les deux.
+   (signale l'écart sans le corriger). Le contexte du projet (bloc « Kit PAD » et GEMINI.md du repo) prime sur les deux.
 4. Si un skill du projet couvre ce type de fichier (liste dans le GEMINI.md du repo), applique-le aussi.
 
 Ne modifie aucun fichier.

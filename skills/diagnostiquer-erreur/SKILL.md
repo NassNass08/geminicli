@@ -22,12 +22,12 @@ description: >-
    - **données** : base locale incohérente, migration non jouée, séquence désynchronisée ;
    - **environnement** : serveur pas redémarré, `.env`, stratégie PowerShell, dépendance ;
    - **test obsolète** : le test encode une ancienne règle métier.
-3. **Compare aux erreurs connues du projet** : lis `.gemini/projet/erreurs-connues.md` à la racine
-   du repo s'il existe ; la plupart des erreurs récurrentes du projet y sont.
+3. **Compare aux erreurs connues du projet** : rubrique « Erreurs connues » du bloc « Kit PAD » du
+   `GEMINI.md` du repo ; la plupart des erreurs récurrentes du projet y sont.
 4. **Formule une hypothèse et vérifie-la dans le code** avant de corriger (lis le fichier, cherche
    les usages avec `grep_search`). Il manque un fichier : demande-le.
 5. **Propose le correctif minimal** (bloc avant / après) et la **commande de vérification**.
-6. **Lance la vérification si tu peux** (commande de test ou de build du contexte projet) et rapporte
+6. **Lance la vérification si tu peux** (commande de test ou de build du bloc « Kit PAD ») et rapporte
    le résultat exact. Sinon, écris « non vérifié » et donne la commande.
 
 ## Règles
@@ -59,8 +59,9 @@ description: >-
 Si plusieurs erreurs indépendantes : une section par erreur, la plus en amont d'abord.
 
 ## Fichiers de référence
-- `.gemini/projet/erreurs-connues.md` (dans le repo, s'il existe) : lis-le dès l'étape 3, à chaque
-  diagnostic. S'il n'existe pas, propose à la fin d'y consigner l'erreur si elle risque de revenir.
+- Rubrique « Erreurs connues » du bloc « Kit PAD » (`GEMINI.md` du repo) : lis-la dès l'étape 3, à
+  chaque diagnostic. Erreur absente qui risque de revenir : propose à la fin la ligne à y ajouter
+  (« message exact » → cause → solution).
 
 ## Exemple de rendu
 **Cause** : la route `/{id}` est déclarée avant `/bulk` (catégorie : code).

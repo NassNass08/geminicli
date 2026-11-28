@@ -1,9 +1,8 @@
 """Hook BeforeTool (run_shell_command) : garde-fous git.
 
 Bloque (code 2) : git push --force / -f sans --force-with-lease ; git push vers une branche partagée ;
-toute commande avec --no-verify. Branches partagées fusionnées depuis trois sources :
-hooks/defaults/protected-branches.txt, ~/.gemini/pad/protected-branches.txt et
-<repo>/.gemini/protected-branches.txt. Entrée illisible : on laisse passer.
+toute commande avec --no-verify. Branches partagées fusionnées depuis deux sources :
+hooks/defaults/protected-branches.txt (kit) et <repo>/.gemini/protected-branches.txt (repo). Entrée illisible : on laisse passer.
 """
 import re
 import shlex
@@ -12,11 +11,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _commun import DEFAULTS, KIT_LOCAL, init_utf8, lire_entree, lire_liste, ok, racine_repo  # noqa: E402
+from _commun import DEFAULTS, init_utf8, lire_entree, lire_liste, ok, racine_repo  # noqa: E402
 
 
 def protected_branches(cwd):
-    branches = lire_liste(DEFAULTS / "protected-branches.txt") + lire_liste(KIT_LOCAL / "protected-branches.txt")
+    branches = lire_liste(DEFAULTS / "protected-branches.txt")
     repo = racine_repo(cwd)
     if repo:
         branches += lire_liste(repo / ".gemini" / "protected-branches.txt")

@@ -1,3 +1,0 @@
-# Tes branches partagées personnelles, valables pour tous les projets (une par ligne).
-# Elles s'ajoutent à main, master, develop et aux branches de chaque repo. Exemple :
-# release

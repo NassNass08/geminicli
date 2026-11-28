@@ -3,7 +3,6 @@ id: CAD-<AAAA-MM-JJ>-<sujet>
 statut: en_cours          # en_cours | validé | réalisé | abandonné
 us: []                    # ex. [F03/US-12]
 repos: [back, front]      # repos concernés par le plan
-niveau: complet
 date: <AAAA-MM-JJ>
 ---
 
@@ -19,7 +18,7 @@ US lues : <références, statut, copie_le>.
 |---|---|---|---|---|
 
 ## 3. Règles métier applicables
-- <RG de l'US ou du contexte projet qui s'appliquent.>
+- <RG de l'US ou du GEMINI.md du repo qui s'appliquent.>
 
 ## 4. Existant
 <Comment le code fonctionne aujourd'hui ; fichiers lus ; cadrages antérieurs pris en compte.>

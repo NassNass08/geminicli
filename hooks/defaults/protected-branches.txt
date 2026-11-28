@@ -1,5 +1,5 @@
 # Branches partagées : aucun push direct (passer par une merge request).
-# Une par ligne. S'y ajoutent %USERPROFILE%\.gemini\pad\protected-branches.txt et <repo>\.gemini\protected-branches.txt.
+# Une par ligne. S'y ajoute <repo>\.gemini\protected-branches.txt (branches propres à ce repo).
 main
 master
 develop

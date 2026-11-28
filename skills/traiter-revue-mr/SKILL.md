@@ -33,7 +33,7 @@ description: >-
   - Choix maintenu : la raison en une ou deux phrases, puis l'alternative, en laissant la décision
     au relecteur (« Si tu préfères, je peux … »).
 - Ne cite jamais le relecteur par son nom : « le relecteur ».
-- Fichiers partagés non possédés (listés dans le contexte du projet) : ne les modifie pas sans
+- Fichiers partagés non possédés (bloc « Kit PAD » du `GEMINI.md` du repo) : ne les modifie pas sans
   accord explicite, même si le relecteur le suggère ;
   propose un ajout non invasif.
 - Ne présente jamais comme testé ce qui ne l'a pas été.
