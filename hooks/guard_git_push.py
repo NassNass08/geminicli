@@ -58,6 +58,8 @@ def check_push(args, cwd):
     if refspecs:
         for ref in refspecs:
             dest = ref.lstrip("+").split(":")[-1].replace("refs/heads/", "")
+            if dest.upper() == "HEAD":  # « git push origin HEAD » pousse la branche courante
+                dest = current_branch(cwd) or dest
             if dest.lower() in protected:
                 block(
                     f"Push vers la branche partagée `{dest}` refusé : passe par une merge request. "

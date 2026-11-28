@@ -183,5 +183,5 @@ Puis relance Gemini. Ne modifie jamais le clone : sinon le `pull` entre en confl
 | Gemini demande les standards, la racine des US ou la branche cible | Bloc « Kit PAD » absent ou incomplet dans le `GEMINI.md` du repo (section 3) |
 | Skills ou contexte du repo absents | Accepte la confiance du dossier, puis `/memory reload` et `/skills reload` |
 | Un hook bloque une action légitime | `/hooks disable <nom>` le temps de l'action, ou ajuste la liste du repo |
-| Conflit au `git pull` du kit | Le clone a été modifié : `git -C <kit> status`, puis `git -C <kit> restore .` et recommence |
+| Conflit au `git pull` du kit | Le clone a été modifié : `git -C "$env:USERPROFILE\.gemini\extensions\kit-pad" status`, puis la même commande avec `restore .`, et recommence |
 | `settings.json` refusé au démarrage | JSON invalide (virgule en trop, commentaire) : corrige la ligne indiquée |
