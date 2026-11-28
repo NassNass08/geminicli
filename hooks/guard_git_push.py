@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _commun import DEFAULTS, init_utf8, lire_entree, lire_liste, ok, racine_repo  # noqa: E402
+from _commun import DEFAULTS, bloquer, init_utf8, lire_entree, lire_liste, ok, racine_repo  # noqa: E402
 
 
 def protected_branches(cwd):
@@ -20,11 +20,6 @@ def protected_branches(cwd):
     if repo:
         branches += lire_liste(repo / ".gemini" / "protected-branches.txt")
     return {b.lower() for b in branches}
-
-
-def block(message):
-    print(message, file=sys.stderr)
-    sys.exit(2)
 
 
 def tokens(segment):
@@ -51,7 +46,7 @@ def check_push(args, cwd):
     force_lease = any(a.startswith("--force-with-lease") for a in args)
     force = any(a == "--force" or (re.fullmatch(r"-[A-Za-z]+", a) and "f" in a) for a in args)
     if force and not force_lease:
-        block("Push forcé refusé : utilise `git push --force-with-lease`, jamais `--force` ni `-f`.")
+        bloquer("Push forcé refusé : utilise `git push --force-with-lease`, jamais `--force` ni `-f`.")
 
     positional = [a for a in args if not a.startswith("-")]
     refspecs = positional[1:]  # le premier positionnel est le remote
@@ -61,14 +56,14 @@ def check_push(args, cwd):
             if dest.upper() == "HEAD":  # « git push origin HEAD » pousse la branche courante
                 dest = current_branch(cwd) or dest
             if dest.lower() in protected:
-                block(
+                bloquer(
                     f"Push vers la branche partagée `{dest}` refusé : passe par une merge request. "
                     "Pour annuler un commit sur une branche partagée, utilise `git revert`."
                 )
     else:
         branch = current_branch(cwd)
         if branch and branch.lower() in protected:
-            block(f"Push refusé : la branche courante `{branch}` est une branche partagée. Passe par une merge request.")
+            bloquer(f"Push refusé : la branche courante `{branch}` est une branche partagée. Passe par une merge request.")
 
 
 def main():
@@ -76,7 +71,7 @@ def main():
     data = lire_entree()
     command = ((data or {}).get("tool_input") or {}).get("command") or ""
     if "--no-verify" in command:
-        block("`--no-verify` refusé : les hooks git (ruff, etc.) ne se contournent pas sans demande explicite de l'utilisateur.")
+        bloquer("`--no-verify` refusé : les hooks git (ruff, etc.) ne se contournent pas sans demande explicite de l'utilisateur.")
     for segment in re.split(r"&&|\|\||;|\||\n", command):
         t = tokens(segment)
         if "git" in t and "push" in t:

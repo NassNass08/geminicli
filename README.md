@@ -166,6 +166,7 @@ ancien) et le dossier `spec` n'est ni partagé ni sauvegardé par Git.
 - **Ajouts pour un repo** : un motif par ligne dans `<repo>\.gemini\protected-files.txt` (ex.
   `**/tests/conftest.py`), une branche par ligne dans `<repo>\.gemini\protected-branches.txt`.
 - **Désactiver ponctuellement** : `/hooks disable <nom>`, puis `/hooks enable <nom>`.
+- **Tester les garde-fous** (après une modification du kit) : `python hooks\test_hooks.py` dans le clone.
 
 ## 8. Mettre à jour le kit
 ```powershell
