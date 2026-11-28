@@ -61,5 +61,5 @@ les relit avant tout nouveau cadrage de la même feature.
 
 ## Commandes utiles
 `/us:lister [Fxx]`, `/us:nouvelle`, `/us:analyser <US>`, `/us:verifier <références>`, `/cadrer <demande>`,
-`/cadrage:valider`, `/cadrage:statut`, `/kit:options`.
+`/cadrage:valider`, `/cadrage:statut`, `/pad:options`.
 Dans un prompt : `#sans-cadrage`, `#sans-us`, `#cadrage` pour changer le comportement d'une seule demande.

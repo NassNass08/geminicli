@@ -18,7 +18,7 @@
 - Surcharges pour la demande en cours : `#sans-cadrage`, `#sans-us`, `#cadrage` (force le complet).
   Étape sautée (option ou surcharge) : dis-le en une ligne (« Cadrage désactivé, je passe au code. »).
 - US : racine `racine_specs` du contexte projet ; références `US-12`, `F03/US-12`, `F03`, `@chemin`.
-- Options du kit : `kit/options.md` du dossier `.gemini` de l'utilisateur, importé par son `GEMINI.md`
+- Options du kit : `pad/options.md` du dossier `.gemini` de l'utilisateur, importé par son `GEMINI.md`
   personnel. Non chargées : applique les valeurs par défaut (cadrage et contrôle des US activés) et signale-le.
 - Avant d'écrire, de modifier, d'évaluer ou de relire du code : active le skill `standards-front` ou
   `standards-back` selon la ligne `Standards techniques` du `GEMINI.md` du repo (une fois par session).
@@ -77,6 +77,6 @@
 - Le projet peut ajouter ses propres skills : ils sont listés dans son `GEMINI.md`.
 
 ## Le kit lui-même
-- Version du kit : lancer `/kit:version` ; contrôle de l'installation : `/kit:verifier`.
+- Version du kit : lancer `/pad:version` ; contrôle de l'installation : `/pad:verifier`.
 - Ne modifie jamais les fichiers de l'extension (`.gemini/extensions/kit-pad/`) ; une amélioration du kit
   se propose au mainteneur.

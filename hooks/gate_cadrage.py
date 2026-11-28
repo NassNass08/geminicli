@@ -1,11 +1,11 @@
 """Hook BeforeTool (write_file|replace) : pas de code pendant un cadrage non validé.
 
-Actif seulement si l'option garde_fou_cadrage est activée (~/.gemini/kit/options.md).
-État : ~/.gemini/kit/etat-cadrage.json {"statut": "aucun|en_cadrage|validé", "cadrage": ..., "depuis": ...}.
+Actif seulement si l'option garde_fou_cadrage est activée (~/.gemini/pad/options.md).
+État : ~/.gemini/pad/etat-cadrage.json {"statut": "aucun|en_cadrage|validé", "cadrage": ..., "depuis": ...}.
 Si statut = en_cadrage, seules ces écritures sont autorisées :
   - sous la racine des US du repo courant (racine_specs de <repo>/.gemini/projet/specs.md) ;
-  - sous une racine listée dans ~/.gemini/kit/racines-specs.txt (ancienne installation) ;
-  - sous ~/.gemini/kit/ (options, état).
+  - sous une racine listée dans ~/.gemini/pad/racines-specs.txt (ancienne installation) ;
+  - sous ~/.gemini/pad/ (options, état).
 Option désactivée, état absent ou illisible, autre statut : on laisse passer.
 """
 import json

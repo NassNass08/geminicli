@@ -2,7 +2,7 @@
 
 Motifs fusionnés depuis trois sources :
   1. hooks/defaults/protected-files.txt (extension) ;
-  2. ~/.gemini/kit/protected-files.txt (ajouts personnels, tous projets) ;
+  2. ~/.gemini/pad/protected-files.txt (ajouts personnels, tous projets) ;
   3. <repo>/.gemini/protected-files.txt (repo qui contient le fichier visé).
 Règle intégrée : une migration Alembic existante (**/alembic/versions/*.py) ne se modifie pas.
 Code 2 = bloqué (raison sur stderr) ; entrée illisible = on laisse passer.

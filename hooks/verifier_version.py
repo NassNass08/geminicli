@@ -1,7 +1,7 @@
 """Hook SessionStart : signale une nouvelle version du Kit PAD, au plus une vérification par jour.
 
 Ne met jamais rien à jour et ne modifie jamais le clone. Toute erreur (réseau, Git absent,
-identifiants) : silence (code 0), détail sur stderr. Cache : ~/.gemini/kit/verification-version.json.
+identifiants) : silence (code 0), détail sur stderr. Cache : ~/.gemini/pad/verification-version.json.
 Le dépôt interrogé est celui d'origine du clone (git fetch sans URL).
 """
 import datetime

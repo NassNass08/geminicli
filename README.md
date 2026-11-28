@@ -63,13 +63,13 @@ git clone <URL_DU_DEPOT_KIT> "$env:USERPROFILE\.gemini\extensions\kit-pad"
 Ce dossier est le **code du kit** : ne le modifie jamais à la main (sinon `git pull` entre en conflit).
 
 > Alternative : `gemini extensions install <URL_DU_DEPOT_KIT> --ref v1.0.0`. Le clone reste la méthode
-> recommandée : c'est lui que `git pull` et `/kit:version` savent mettre à jour.
+> recommandée : c'est lui que `git pull` et `/pad:version` savent mettre à jour.
 
 ### 1.3 Copier les données locales
-Tes réglages personnels vivent hors du clone, dans `%USERPROFILE%\.gemini\kit\` : une mise à jour du kit
+Tes réglages personnels vivent hors du clone, dans `%USERPROFILE%\.gemini\pad\` : une mise à jour du kit
 n'y touche jamais. Copie les modèles **sans écraser** ce qui existe déjà :
 ```powershell
-robocopy "$env:USERPROFILE\.gemini\extensions\kit-pad\modeles\donnees-locales\kit" "$env:USERPROFILE\.gemini\kit" /E /XC /XN /XO
+robocopy "$env:USERPROFILE\.gemini\extensions\kit-pad\modeles\donnees-locales\pad" "$env:USERPROFILE\.gemini\pad" /E /XC /XN /XO
 ```
 Puis ton fichier de contexte personnel `%USERPROFILE%\.gemini\GEMINI.md` :
 - **il n'existe pas** : copie le modèle
@@ -78,7 +78,7 @@ Puis ton fichier de contexte personnel `%USERPROFILE%\.gemini\GEMINI.md` :
   ```
 - **il existe déjà** : ne le remplace pas, **ajoute** simplement cette ligne à la fin :
   ```
-  @./kit/options.md
+  @./pad/options.md
   ```
 
 ### 1.4 Autoriser Gemini à lire le kit
@@ -88,7 +88,7 @@ Gemini ne lit que les dossiers de son espace de travail. Ouvre `%USERPROFILE%\.g
 {
   "context": {
     "includeDirectories": [
-      "C:/Users/<TON_LOGIN>/.gemini/kit",
+      "C:/Users/<TON_LOGIN>/.gemini/pad",
       "C:/Users/<TON_LOGIN>/.gemini/extensions/kit-pad"
     ]
   }
@@ -104,10 +104,10 @@ Ferme et relance `gemini`, puis :
 |---|---|
 | `/extensions list` | `kit-pad (1.0.0)`, activée |
 | `/skills list` | 6 skills : `cadrer-evolution`, `user-stories`, `traiter-revue-mr`, `diagnostiquer-erreur`, `standards-front`, `standards-back` |
-| `/commands list` | 17 commandes (`/cadrer`, `/us:lister`, `/livrer`, `/kit:verifier`…) |
-| `/hooks panel` | 5 hooks : `kit-protect-files`, `kit-gate-cadrage`, `kit-guard-git-push`, `kit-lint-python`, `kit-verifier-version` |
+| `/commands list` | 17 commandes (`/cadrer`, `/us:lister`, `/livrer`, `/pad:verifier`…) |
+| `/hooks panel` | 5 hooks : `pad-protect-files`, `pad-gate-cadrage`, `pad-guard-git-push`, `pad-lint-python`, `pad-verifier-version` |
 | `/memory show` | Le contexte du kit, puis ton `GEMINI.md` personnel avec les options |
-| `/kit:verifier` | Tableau des contrôles, sans KO (les contrôles de repo viendront à la section 2) |
+| `/pad:verifier` | Tableau des contrôles, sans KO (les contrôles de repo viendront à la section 2) |
 
 ---
 
@@ -137,7 +137,7 @@ Dans les commandes, `<repo>` est le dossier du repo (ex. `C:\dev\mon-projet\mon-
    Add-Content "<repo>\.git\info\exclude" "/GEMINI.md", "/.gemini/"
    ```
    Si le dossier des US est **dans** un repo, ajoute aussi son chemin relatif (ex. `/docs/specs/`).
-7. **Lancer `gemini` dans le repo**, accepter la confiance du dossier, puis `/kit:verifier` : aucun KO.
+7. **Lancer `gemini` dans le repo**, accepter la confiance du dossier, puis `/pad:verifier` : aucun KO.
 
 **Plusieurs repos pour un même projet** (back et front) : remplis le profil une fois, garde-le dans un
 dossier personnel (ou un dépôt dédié au projet) et recopie-le dans chaque repo ; seul `GEMINI.md`
@@ -167,9 +167,9 @@ les repos et se mettra à jour avec `git pull`.
 | Préparer commits et MR | `git add …` puis `/livrer` |
 | Comprendre un fichier ou un concept | `/expliquer <chemin ou sujet>` |
 | Résumer ma branche | `/resume:chef-projet` ou `/resume:tech-lead` |
-| Changer les options | `/kit:options` |
-| Voir ma version du kit | `/kit:version` |
-| Contrôler mon installation | `/kit:verifier` |
+| Changer les options | `/pad:options` |
+| Voir ma version du kit | `/pad:version` |
+| Contrôler mon installation | `/pad:verifier` |
 
 **Bon réflexe** : si Gemini se trompe deux fois de la même façon, ajoute la règle dans le contexte du
 projet (section 6) plutôt que de la répéter dans chaque message.
@@ -246,7 +246,7 @@ Les cadrages sont la **mémoire du projet** : Gemini ne se souvient pas des conv
 les cadrages de la feature avant d'en ouvrir un nouveau.
 
 ### 4.5 Options
-Fichier `%USERPROFILE%\.gemini\kit\options.md` (données locales, jamais touché par une mise à jour) :
+Fichier `%USERPROFILE%\.gemini\pad\options.md` (données locales, jamais touché par une mise à jour) :
 
 | Option | Par défaut | Effet |
 |---|---|---|
@@ -256,14 +256,14 @@ Fichier `%USERPROFILE%\.gemini\kit\options.md` (données locales, jamais touché
 | `lint_python` | désactivé | Lance `ruff` après chaque écriture d'un fichier Python (avertissement) |
 | `verification_version` | activé | Signale au démarrage une nouvelle version du kit (section 7) |
 
-Change-les avec `/kit:options cadrage off` (ou `us`, `garde-fou`, `lint`, `version` + `on|off`), ou à la
+Change-les avec `/pad:options cadrage off` (ou `us`, `garde-fou`, `lint`, `version` + `on|off`), ou à la
 main, puis `/memory reload`. Pour **un seul message** : `#sans-cadrage`, `#sans-us`, `#cadrage`.
 
 ### 4.6 Garde-fou (optionnel)
 Les règles de cadrage sont des consignes : le modèle peut les oublier. Pour un vrai blocage :
-`/kit:options garde-fou on`. Tant qu'un cadrage est ouvert sans validation, Gemini ne peut écrire que
-dans le dossier des US du projet et dans `%USERPROFILE%\.gemini\kit\`. Débloquer à la main : mets
-`{"statut": "aucun"}` dans `%USERPROFILE%\.gemini\kit\etat-cadrage.json`.
+`/pad:options garde-fou on`. Tant qu'un cadrage est ouvert sans validation, Gemini ne peut écrire que
+dans le dossier des US du projet et dans `%USERPROFILE%\.gemini\pad\`. Débloquer à la main : mets
+`{"statut": "aucun"}` dans `%USERPROFILE%\.gemini\pad\etat-cadrage.json`.
 
 ### 4.7 Limites à connaître
 - Les US sont des **copies** : elles peuvent dériver de la source. Gemini rappelle la date de copie et
@@ -373,8 +373,8 @@ supprimer un X ? », « quelle commande lance les tests ? »). Les réponses doi
 - **Au démarrage**, au plus une fois par jour, Gemini t'affiche « Kit X installé, Y disponible » s'il y a
   une nouvelle version, ou te prévient si des fichiers du clone ont été modifiés. Il ne met jamais rien
   à jour lui-même. (Option `verification_version`.)
-- **`/kit:version`** : version installée, dernière disponible, et ce qui change, rubriques « À faire »
-  en premier. `/kit:version maj` rafraîchit sans attendre le lendemain.
+- **`/pad:version`** : version installée, dernière disponible, et ce qui change, rubriques « À faire »
+  en premier. `/pad:version maj` rafraîchit sans attendre le lendemain.
 - **Mettre à jour** :
   ```powershell
   git -C "$env:USERPROFILE\.gemini\extensions\kit-pad" pull
@@ -411,9 +411,9 @@ supprimer un X ? », « quelle commande lance les tests ? »). Les réponses doi
 | `/expliquer <cible>` | Explication pédagogique, par blocs |
 | `/resume:chef-projet [branche]` | Résumé non technique de la branche |
 | `/resume:tech-lead [branche]` | Résumé technique avec diagrammes |
-| `/kit:options […]` | Affiche ou modifie les options |
-| `/kit:version [maj]` | Version installée et disponible, ce qui change |
-| `/kit:verifier` | Contrôle de l'installation (poste et repo), lecture seule |
+| `/pad:options […]` | Affiche ou modifie les options |
+| `/pad:version [maj]` | Version installée et disponible, ce qui change |
+| `/pad:verifier` | Contrôle de l'installation (poste et repo), lecture seule |
 
 ### 8.2 Skills et agents
 
@@ -432,11 +432,11 @@ supprimer un X ? », « quelle commande lance les tests ? »). Les réponses doi
 
 | Hook | Quand | Rôle | Option |
 |---|---|---|---|
-| `kit-protect-files` | Avant une écriture | Bloque les fichiers protégés (listes du kit, personnelle, du repo) et les migrations Alembic existantes | toujours actif |
-| `kit-gate-cadrage` | Avant une écriture | Bloque le code pendant un cadrage non validé | `garde_fou_cadrage` |
-| `kit-guard-git-push` | Avant une commande shell | Bloque le push forcé, le push vers une branche partagée et `--no-verify` | toujours actif |
-| `kit-lint-python` | Après une écriture | `ruff check` sur le fichier Python modifié | `lint_python` |
-| `kit-verifier-version` | Au démarrage | Signale une nouvelle version ou un clone modifié | `verification_version` |
+| `pad-protect-files` | Avant une écriture | Bloque les fichiers protégés (listes du kit, personnelle, du repo) et les migrations Alembic existantes | toujours actif |
+| `pad-gate-cadrage` | Avant une écriture | Bloque le code pendant un cadrage non validé | `garde_fou_cadrage` |
+| `pad-guard-git-push` | Avant une commande shell | Bloque le push forcé, le push vers une branche partagée et `--no-verify` | toujours actif |
+| `pad-lint-python` | Après une écriture | `ruff check` sur le fichier Python modifié | `lint_python` |
+| `pad-verifier-version` | Au démarrage | Signale une nouvelle version ou un clone modifié | `verification_version` |
 
 Les hooks lisent les options à chaque appel : un changement prend effet tout de suite.
 
@@ -445,7 +445,7 @@ Les hooks lisent les options à chaque appel : un changement prend effet tout de
 | Zone | Emplacement | Contenu | À la mise à jour du kit |
 |---|---|---|---|
 | **Code du kit** | `%USERPROFILE%\.gemini\extensions\kit-pad\` | méthode, commandes, skills, agents, hooks, standards, modèles | `git pull` ; jamais modifié à la main |
-| **Données locales** | `%USERPROFILE%\.gemini\kit\`, `%USERPROFILE%\.gemini\GEMINI.md`, `%USERPROFILE%\.gemini\settings.json` | options, état du cadrage, listes protégées personnelles, cache de version | jamais touché |
+| **Données locales** | `%USERPROFILE%\.gemini\pad\`, `%USERPROFILE%\.gemini\GEMINI.md`, `%USERPROFILE%\.gemini\settings.json` | options, état du cadrage, listes protégées personnelles, cache de version | jamais touché |
 | **Projet** | chaque repo (`GEMINI.md`, `.gemini\…`) + dossier des US à côté des repos | contexte, règles métier, US, cadrages | jamais touché |
 
 ### 8.5 Arborescence du dépôt
@@ -472,18 +472,18 @@ kit-pad\
 | Symptôme | Solution |
 |---|---|
 | `kit-pad` absent de `/extensions list` | Vérifie le chemin exact `%USERPROFILE%\.gemini\extensions\kit-pad\gemini-extension.json`, puis relance Gemini |
-| Commandes en double, ou préfixées `/kit-pad.` | Restes de l'ancienne installation : [section 10](#10-migrer-depuis-lancienne-installation) ; `/kit:verifier` les liste |
+| Commandes en double, ou préfixées `/kit-pad.` | Restes de l'ancienne installation : [section 10](#10-migrer-depuis-lancienne-installation) ; `/pad:verifier` les liste |
 | Un hook échoue avec « python introuvable » | Installe Python 3 ou ajoute-le au PATH, puis relance Gemini ; si seul `py` existe, signale-le au mainteneur |
 | `python` ouvre le Microsoft Store | Paramètres → Applications → Alias d'exécution : désactive « python.exe » |
-| Le message de nouvelle version ne s'affiche jamais | Option `verification_version` activée ? Accès au GitLab depuis le poste (`git -C <kit> fetch`) ? Sinon `/kit:version maj` |
+| Le message de nouvelle version ne s'affiche jamais | Option `verification_version` activée ? Accès au GitLab depuis le poste (`git -C <kit> fetch`) ? Sinon `/pad:version maj` |
 | Conflit au `git pull` | Le clone a été modifié : `git -C <kit> status`, puis `git -C <kit> restore .` (ou `stash`), et recommence |
 | Gemini ne trouve pas les standards, les options ou les US | Dossier absent de `context.includeDirectories` (sections 1.4 et 2) ; dépannage immédiat : `/directory add <dossier>` |
 | Le skill de standards n'est pas activé | Ajoute la ligne `Standards techniques : front`, `back` ou `front, back` dans le `GEMINI.md` du repo |
-| Le contexte n'apparaît pas dans `/memory show` | Lance `gemini` depuis le repo, puis `/memory reload` ; options absentes : vérifie la ligne `@./kit/options.md` de ton `GEMINI.md` personnel |
+| Le contexte n'apparaît pas dans `/memory show` | Lance `gemini` depuis le repo, puis `/memory reload` ; options absentes : vérifie la ligne `@./pad/options.md` de ton `GEMINI.md` personnel |
 | Skills du projet absents de `/skills list` | Accepte la confiance du dossier quand Gemini la demande, puis `/skills reload` |
 | Un agent échoue sur un outil inconnu | Signale-le au mainteneur avec la sortie de `/tools` (correctif du kit) |
 | Un hook bloque une action légitime | `/hooks disable <nom>` le temps de l'action, ou ajuste ta liste `protected-*.txt` |
-| Gemini est bloqué par le garde-fou | Valide le cadrage, ou remets `{"statut": "aucun"}` dans `.gemini\kit\etat-cadrage.json` |
+| Gemini est bloqué par le garde-fou | Valide le cadrage, ou remets `{"statut": "aucun"}` dans `.gemini\pad\etat-cadrage.json` |
 | `settings.json` refusé au démarrage | JSON invalide (virgule en trop, commentaire) : corrige la ligne indiquée |
 
 ---
@@ -507,13 +507,15 @@ cette migration, les commandes et les hooks existeraient en double.
 3. **Remplacer** `%USERPROFILE%\.gemini\GEMINI.md` (c'était la copie de l'ancien socle) par le contenu de
    `modeles\donnees-locales\GEMINI.md.modele`, après avoir récupéré tes éventuels ajouts personnels.
 4. **Dans `settings.json`** : supprimer les hooks dont le `name` commence par `kit-` (bloc `hooks`).
-   Garder `context.includeDirectories` et y ajouter `C:/Users/<TON_LOGIN>/.gemini/extensions/kit-pad`.
-5. **Garder** `kit\options.md` (en y ajoutant `- lint_python: désactivé` et
-   `- verification_version: activé`), `kit\etat-cadrage.json` et `kit\racines-specs.txt`. Si tu avais
-   ajouté des motifs dans les anciennes listes `hooks\protected-*.txt`, déplace-les dans
-   `kit\protected-files.txt` / `kit\protected-branches.txt` (modèles dans `modeles\donnees-locales\kit\`).
+   Dans `context.includeDirectories`, remplacer `…/.gemini/kit` par `C:/Users/<TON_LOGIN>/.gemini/pad`
+   et ajouter `C:/Users/<TON_LOGIN>/.gemini/extensions/kit-pad` (garder la racine des US de tes projets).
+5. **Renommer** le dossier `%USERPROFILE%\.gemini\kit\` en `%USERPROFILE%\.gemini\pad\` : tu gardes
+   ainsi `options.md`, `etat-cadrage.json` et `racines-specs.txt`. Dans `pad\options.md`, ajoute
+   `- lint_python: désactivé` et `- verification_version: activé`. Si tu avais ajouté des motifs dans les
+   anciennes listes `hooks\protected-*.txt`, déplace-les dans `pad\protected-files.txt` /
+   `pad\protected-branches.txt` (modèles dans `modeles\donnees-locales\pad\`).
 6. **Cloner** l'extension (section 1.2), **ajouter** la section `Standards techniques` dans le `GEMINI.md`
-   de chaque repo (modèle : `modeles\projet\GEMINI.md.modele`), relancer Gemini, puis `/kit:verifier`.
+   de chaque repo (modèle : `modeles\projet\GEMINI.md.modele`), relancer Gemini, puis `/pad:verifier`.
 
 ---
 
@@ -522,7 +524,7 @@ cette migration, les commandes et les hooks existeraient en double.
 ### 11.1 À renseigner au déploiement
 | Repère | Où | Valeur |
 |---|---|---|
-| `<URL_DU_DEPOT_KIT>` | ce README, [RECETTE.md](RECETTE.md), `commands/kit/verifier.toml` | adresse du dépôt du kit sur le GitLab interne |
+| `<URL_DU_DEPOT_KIT>` | ce README, [RECETTE.md](RECETTE.md), `commands/pad/verifier.toml` | adresse du dépôt du kit sur le GitLab interne |
 
 Le premier déploiement suit [RECETTE.md](RECETTE.md).
 
@@ -545,7 +547,7 @@ l'extension exécuté (`${extensionPath}`, `${/}`, matcher `startup`). À confir
 
 | Règle | Contenu | Fichier(s) |
 |---|---|---|
-| US1 | Le dossier des US est la référence commune back/front, hors Git | modeles/specs/README.md, README (section 2), user-stories, /kit:verifier |
+| US1 | Le dossier des US est la référence commune back/front, hors Git | modeles/specs/README.md, README (section 2), user-stories, /pad:verifier |
 | US2 | Résoudre `US-xx`, `Fxx/US-xx`, `Fxx`, `@chemin` ; demander si ambigu | GEMINI.md, user-stories, verificateur-us |
 | US3 | Seules les US `validée` font foi ; `brouillon` = avertissement ; `obsolète` ignorée | user-stories, verificateur-us, modeles/specs/README.md |
 | US4 | Lire la feature parente et les maquettes ; maquette = forme, texte prévaut | user-stories, verificateur-us, modeles/specs/README.md |
@@ -559,7 +561,7 @@ l'extension exécuté (`${extensionPath}`, `${/}`, matcher `startup`). À confir
 | CAD5 | Coder étape par étape ; s'arrêter sur tout écart au cadrage | GEMINI.md, cadrer-evolution, commands/cadrage/valider.toml |
 | CAD6 | Statut du cadrage : en_cours → validé → réalisé / abandonné | cadrer-evolution, commands/cadrage/valider.toml, commands/cadrage/statut.toml |
 | CAD7 | Un cadrage multi-repos ne réalise que les étapes du repo courant | cadrer-evolution, commands/cadrage/valider.toml, commands/cadrage/statut.toml |
-| OPT1 | Respecter `options.md` et les surcharges ; annoncer toute étape sautée | GEMINI.md, modeles/donnees-locales/kit/options.md, commands/kit/options.toml, cadrer-evolution, user-stories, hooks/_commun.py |
+| OPT1 | Respecter `options.md` et les surcharges ; annoncer toute étape sautée | GEMINI.md, modeles/donnees-locales/pad/options.md, commands/pad/options.toml, cadrer-evolution, user-stories, hooks/_commun.py |
 
 ### 11.4 Traçabilité des standards
 

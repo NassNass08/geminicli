@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 GEMINI_HOME = Path.home() / ".gemini"
-KIT_LOCAL = GEMINI_HOME / "kit"
+KIT_LOCAL = GEMINI_HOME / "pad"
 EXTENSION = Path(__file__).resolve().parent.parent
 DEFAULTS = EXTENSION / "hooks" / "defaults"
 

@@ -18,11 +18,11 @@ Chaque version a une rubrique **« À faire à la mise à jour »**, obligatoire
   `%USERPROFILE%\.gemini\extensions\kit-pad`, mise à jour par `git pull`.
 - Skills `standards-front` (règles F-01 à F-60) et `standards-back` (règles B-01 à B-51), activés avant
   tout travail sur du code ; ligne « Standards techniques » dans le `GEMINI.md` de chaque repo.
-- Commandes `/kit:version` et `/kit:verifier` (contrôle de l'installation en lecture seule).
-- Hook `kit-verifier-version` (SessionStart) : signale une nouvelle version ou un clone modifié, au plus
+- Commandes `/pad:version` et `/pad:verifier` (contrôle de l'installation en lecture seule).
+- Hook `pad-verifier-version` (SessionStart) : signale une nouvelle version ou un clone modifié, au plus
   une fois par jour.
 - Options `lint_python` et `verification_version` ; listes protégées personnelles dans
-  `%USERPROFILE%\.gemini\kit\protected-files.txt` et `protected-branches.txt`.
+  `%USERPROFILE%\.gemini\pad\protected-files.txt` et `protected-branches.txt`.
 - `modeles/` : données locales, projet, dossier des US, skill de projet (fichiers `.modele` jamais chargés).
 - `MAINTENANCE.md`, `RECETTE.md`, ce journal.
 ### Modifié
@@ -33,7 +33,7 @@ Chaque version a une rubrique **« À faire à la mise à jour »**, obligatoire
 - Garde-fou : la racine des US autorisée est lue dans `.gemini/projet/specs.md` du repo courant.
 - `/evaluer`, l'agent `relecteur` et `cadrer-evolution` s'appuient sur les standards et citent leurs
   identifiants.
-- `/kit:options` gère les nouvelles options ; plus aucune réinstallation nécessaire.
+- `/pad:options` gère les nouvelles options ; plus aucune réinstallation nécessaire.
 ### Supprimé
 - `install.py` et `settings/` : remplacés par l'installation manuelle par clone Git.
 - `socle/`, `projets/`, `specs-template/` : contenus déplacés dans l'extension et dans `modeles/`.

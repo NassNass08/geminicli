@@ -5,7 +5,7 @@ Tu informes l'utilisateur sur la version du kit. Tu ne lances JAMAIS git pull ni
 Argument : {{args}} (vide = afficher ; « maj » = rafraîchir la liste des versions disponibles).
 
 Étapes :
-1. Lis ~/.gemini/kit/verification-version.json (date, installee, disponible, extension, clone_modifie).
+1. Lis ~/.gemini/pad/verification-version.json (date, installee, disponible, extension, clone_modifie).
    Absent : dis que la vérification automatique n'a pas encore tourné (option verification_version,
    accès au dépôt), puis lis la version dans ~/.gemini/extensions/kit-pad/gemini-extension.json.
 2. Argument « maj » : demande l'autorisation de lancer, en lecture seule,

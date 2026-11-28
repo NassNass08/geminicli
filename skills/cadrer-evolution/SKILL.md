@@ -49,7 +49,7 @@ je code ? » ; un « ok » suffit.
    de `standards-back` (modèle → migration → schéma → service → permissions → route → tests).
 5. Garde-fou actif (`garde_fou_cadrage: activé`) : écris
    `{"statut": "en_cadrage", "cadrage": "<chemin>", "depuis": "<horodatage ISO>"}` dans
-   `~/.gemini/kit/etat-cadrage.json`.
+   `~/.gemini/pad/etat-cadrage.json`.
 6. Pose les questions bloquantes, puis termine par : « Je valide ce cadrage et je passe au code ? »
 
 ## 4. Validation et développement

@@ -1,6 +1,6 @@
 """Hook AfterTool (write_file|replace) : lance ruff sur le fichier Python modifié.
 
-Actif seulement si l'option lint_python est activée (~/.gemini/kit/options.md).
+Actif seulement si l'option lint_python est activée (~/.gemini/pad/options.md).
 Erreurs ruff → stderr et code 1 (avertissement non bloquant). Sinon "{}" et code 0.
 """
 import os

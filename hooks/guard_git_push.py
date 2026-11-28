@@ -2,7 +2,7 @@
 
 Bloque (code 2) : git push --force / -f sans --force-with-lease ; git push vers une branche partagée ;
 toute commande avec --no-verify. Branches partagées fusionnées depuis trois sources :
-hooks/defaults/protected-branches.txt, ~/.gemini/kit/protected-branches.txt et
+hooks/defaults/protected-branches.txt, ~/.gemini/pad/protected-branches.txt et
 <repo>/.gemini/protected-branches.txt. Entrée illisible : on laisse passer.
 """
 import re
