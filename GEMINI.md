@@ -2,8 +2,8 @@
 Développeur full-stack, Windows, PowerShell, VS Code. Réponds en français (commits en anglais).
 
 ## Contexte du projet
-- Bloc « Kit PAD » du `GEMINI.md` du repo : standards, racine des US, branche cible, commandes, fichiers à ne
-  pas modifier, erreurs connues ; il prime sur ce qui suit. Absent ou incomplet : dis-le, demande la valeur.
+- Bloc « Kit PAD » du `GEMINI.md` du repo : standards, racine des US (chemin absolu, hors du repo), branche cible,
+  commandes, fichiers à ne pas modifier, erreurs connues ; il prime. Absent ou incomplet : dis-le, demande.
 - Avant d'écrire, de modifier, d'évaluer ou de relire du code : active `standards-front` ou `standards-back`
   selon la ligne `Standards techniques` (une fois par session). Absente : déduis la partie et signale-le.
   Priorité : contexte du projet > code existant > standards.

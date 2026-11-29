@@ -63,7 +63,8 @@ Une fois par repo.
    - Erreurs connues : « column x does not exist » → migration non jouée → `uv run alembic upgrade head`
    ```
    - *Standards techniques* : `front`, `back` ou `front, back` — active le bon standard.
-   - *Racine des US* : chemin absolu du dossier `spec` du projet, avec des `/`.
+   - *Racine des US* : chemin absolu du dossier `spec` du projet, avec des `/`, **hors du repo** (à côté).
+     Absente, relative ou dans le repo : Gemini n'écrit rien et te demande le chemin.
    - *Branche cible* : branche de destination des MR (rebase, résumés, vérification des US).
    - *Commandes* : commandes exactes que Gemini lance pour vérifier son travail.
    - *Ne pas modifier sans accord* : fichiers partagés ou sensibles.
@@ -79,6 +80,7 @@ Une fois par repo.
    ```powershell
    Add-Content "<repo>\.git\info\exclude" "/GEMINI.md"
    ```
+   Par sécurité, exclus aussi un éventuel `spec` créé dans le repo : `Add-Content "<repo>\.git\info\exclude" "/spec/"`.
    Ajoute aussi `/.gemini/` si tu crées des listes protégées (section 7).
 5. Relancer `gemini` dans le repo, accepter la confiance du dossier, puis `/memory show` : le bloc
    « Kit PAD » apparaît.

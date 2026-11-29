@@ -29,8 +29,8 @@ approbation : rappelle d'approuver dans la fenêtre.**
   soumets ses étapes restantes pour le repo courant (section « Plusieurs repos »).
 
 ## Étape 2 — Comprendre (lecture seule)
-Racine des US (`<racine>`) : ligne « Racine des US » du bloc « Kit PAD » du `GEMINI.md` du repo
-(absente : demande-la). Sources :
+Racine des US (`<racine>`) : ligne « Racine des US » du bloc « Kit PAD » du `GEMINI.md` du repo. Règle de
+la racine du skill `user-stories` : chemin absolu hors du repo, sinon demande-le. Sources :
 - les US citées ou probables (skill `user-stories`), leur `feature.md` et leurs maquettes ;
 - les cadrages `validé` ou `réalisé` de la feature (`<feature>/cadrages/`) : décisions déjà prises ;
   ne les contredis pas sans le signaler ;

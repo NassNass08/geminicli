@@ -12,8 +12,10 @@ description: >-
 # User Stories locales
 
 ## Où sont les US
-- Racine (`<racine>`) : ligne « Racine des US » du bloc « Kit PAD » du `GEMINI.md` du repo.
-  Absente : dis-le, demande le chemin ; ne cherche pas au hasard sur le disque.
+- Racine (`<racine>`) : ligne « Racine des US » du bloc « Kit PAD » du `GEMINI.md` du repo. Elle doit être
+  un **chemin absolu situé hors de tout repo Git** (le dossier `spec` est à côté des repos, jamais dedans).
+  Absente, relative (`spec`, `./spec`) ou dans le repo (`git rev-parse --show-toplevel`) : n'écris rien,
+  ne crée aucun dossier `spec` dans le repo, dis-le et demande le chemin. Ne cherche pas au hasard sur le disque.
 - Arborescence : `F<NN>-<slug>/feature.md`, `F<NN>-<slug>/US-<NN>-<slug>.md`, `maquettes/`, `cadrages/`.
   Mode d'emploi : `<racine>/README.md` ; modèles : `<racine>/_modeles/`.
 - Racine illisible (« path not in workspace ») : demande à l'utilisateur `/directory add <racine>`
