@@ -1,14 +1,14 @@
-description = "Tableau des features, User Stories et cadrages en cours (statut, âge de la copie, avancement)"
+description = "[Commande PAD] Tableau des features, User Stories et cadrages à poursuivre (statut, âge de la copie, avancement)"
 prompt = """
-Liste les User Stories locales du projet et les cadrages en cours. Racine (<racine>) : ligne
+Liste les User Stories locales du projet et les cadrages à poursuivre. Racine (<racine>) : ligne
 « Racine des US » du bloc « Kit PAD » du GEMINI.md du repo (absente : dis-le et arrête-toi).
 
 Feature à afficher (vide = toutes) : {{args}}
 
 Procédure (ne modifie aucun fichier) :
 1. glob <racine>/F*/feature.md et <racine>/F*/US-*.md, lis les en-têtes YAML. Ignore _modeles/.
-2. glob <racine>/*/cadrages/*.md (dont _hors-feature/), lis leur en-tête YAML, garde les statuts en_cours
-   et validé. Pour chacun, compte les étapes cochées et restantes de la section 11, par repo
+2. glob <racine>/*/cadrages/*.md (dont _hors-feature/), lis leur en-tête YAML, garde les cadrages au statut
+   validé (plan approuvé) qui ont des étapes restantes. Pour chacun, compte les étapes cochées et restantes de la section 11, par repo
    ([back] / [front]).
 
 Format de sortie :
@@ -20,5 +20,5 @@ Format de sortie :
 - Puis les cadrages :
 | Cadrage (chemin) | Statut | US liées | Repos | Étapes faites / restantes (back, front) | Prochaine étape |
 |---|---|---|---|---|---|
-  Si un cadrage validé a des étapes restantes pour le repo courant, propose de les reprendre.
+  S'il reste des étapes pour le repo courant, propose : « reprendre avec /cadrer <chemin du cadrage> ».
 """

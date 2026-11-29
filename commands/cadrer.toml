@@ -1,16 +1,10 @@
-description = "Cadrage complet d'une demande avant de coder (fichier de cadrage, écarts avec les US, validation)"
+description = "[Commande PAD] Cadrer une demande : plan fonctionnel et technique en Plan Mode, rien n'est codé avant ton approbation"
 prompt = """
-Tu cadres une demande avant tout développement. Active le skill cadrer-evolution et applique sa
-procédure complète (sections 1 et 2).
+Active le skill cadrer-evolution et applique-le en entier, à commencer par son étape 0 (Plan Mode).
 
-Demande de l'utilisateur (peut citer des US : US-12, F03/US-12, F03, ou un chemin) :
+Demande à cadrer (peut citer des US : US-12, F03/US-12, F03, ou un chemin) :
 {{args}}
 
-Consignes :
-- Racine des US : ligne « Racine des US » du bloc « Kit PAD » du GEMINI.md du repo (absente : demande-la).
-- Lis le code, les US concernées (skill user-stories), les cadrages existants de la feature et les
-  règles métier du GEMINI.md du repo avant de rédiger.
-- Contrôle les écarts avec les US (procédure du skill user-stories : tableau et options a / b / c).
-- Montre le chemin du fichier de cadrage avant de l'écrire (modèle <racine>/_modeles/cadrage.md).
-- N'écris AUCUN code. Termine par : « Je valide ce cadrage et je passe au code ? »
+Si la demande est vide : demande la description de l'évolution et attends-la. Aucun fichier modifié
+avant l'approbation du plan dans la fenêtre d'approbation.
 """

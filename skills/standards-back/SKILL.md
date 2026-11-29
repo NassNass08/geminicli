@@ -1,7 +1,7 @@
 ---
 name: standards-back
 description: >-
-  Standards techniques du back Python (FastAPI, SQLAlchemy, Pydantic, Alembic, pytest) : arborescence,
+  [Skill] Standards techniques du back Python (FastAPI, SQLAlchemy, Pydantic, Alembic, pytest) : arborescence,
   modèles, schémas, services, routes, permissions, contrat d'erreur, migrations, tests. À activer AVANT
   d'écrire, modifier, évaluer ou relire du code back : "route", "endpoint", "API", "service", "modèle",
   "table", "schéma", "Pydantic", "SQLAlchemy", "migration", "Alembic", "test", "pytest", "back".

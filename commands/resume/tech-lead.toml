@@ -1,4 +1,4 @@
-description = "Résumé technique des changements de la branche, avec diagrammes Mermaid"
+description = "[Commande PAD] Résumé technique des changements de la branche, avec diagrammes Mermaid"
 prompt = """
 Tu rédiges un résumé technique pour un tech lead, à partir des changements de la branche courante
 par rapport à la branche cible.

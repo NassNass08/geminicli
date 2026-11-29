@@ -1,7 +1,7 @@
 ---
 name: standards-front
 description: >-
-  Standards techniques du front Angular (standalone, signals) : arborescence core / features / shared,
+  [Skill] Standards techniques du front Angular (standalone, signals) : arborescence core / features / shared,
   modèles, services API, stores, composants de page et réutilisables, formulaires, templates, SCSS,
   accessibilité. À activer AVANT d'écrire, modifier, évaluer ou relire du code front : "composant",
   "component", "store", "service Angular", "modèle TypeScript", "template", "formulaire", "SCSS",

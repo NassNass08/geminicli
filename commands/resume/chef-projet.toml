@@ -1,4 +1,4 @@
-description = "Résumé non technique des changements de la branche pour un chef de projet"
+description = "[Commande PAD] Résumé non technique des changements de la branche pour un chef de projet"
 prompt = """
 Tu rédiges un résumé pour un chef de projet, non technique, à partir des changements de la branche
 courante par rapport à la branche cible.

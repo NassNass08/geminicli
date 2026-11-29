@@ -1,4 +1,4 @@
-description = "Commits conventionnels + description de MR à partir des changements du repo courant"
+description = "[Commande PAD] Commits conventionnels + description de MR à partir des changements du repo courant"
 prompt = """
 Tu prépares la livraison des changements du repo courant (si le projet a plusieurs repos, les commits ne concernent que celui-ci).
 
@@ -16,6 +16,8 @@ Diff indexé :
 Contexte donné par l'utilisateur : {{args}}
 
 Consignes :
+- Si une sortie ci-dessus est une erreur ou un refus (par exemple en Plan Mode), dis-le et donne les
+  commandes git status --short et git diff --staged à lancer, puis travaille sur ce que l'utilisateur colle.
 - Si rien n'est indexé (diff vide), arrête-toi : dis à l'utilisateur de lancer `git add <fichiers>`,
   ou propose de travailler sur `git diff` (non indexé) s'il le confirme. N'exécute aucune commande git toi-même.
 - Commits : format Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `chore:`), EN ANGLAIS,

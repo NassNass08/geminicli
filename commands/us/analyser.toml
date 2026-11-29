@@ -1,7 +1,7 @@
-description = "Analyse critique d'une User Story : complétude, ambiguïtés, testabilité, contradictions"
+description = "[Commande PAD] Analyse critique d'une User Story : complétude, ambiguïtés, testabilité, contradictions"
 prompt = """
 Tu fais l'analyse critique d'une User Story, SANS cadrer de développement et SANS écrire de code ni
-modifier de fichier. Pour préparer le développement d'une demande : /cadrer.
+modifier de fichier. Pour préparer le développement d'une demande : `/cadrer`.
 
 US à analyser (référence US-12, F03/US-12, chemin, ou texte collé) :
 {{args}}

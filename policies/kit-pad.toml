@@ -1,0 +1,19 @@
+# Kit PAD : en Plan Mode, demander confirmation (au lieu de bloquer) pour quelques lectures utiles.
+# Une extension ne peut pas fournir de règle « allow » (Gemini CLI l'ignore) : on utilise ask_user.
+# Ces règles s'appliquent au niveau « extension », au-dessus des règles par défaut du Plan Mode.
+
+# Commandes git en lecture seule (chaque préfixe est une règle distincte).
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = ["git status", "git diff", "git log", "git rev-parse", "git show", "git branch --show-current", "git branch --list"]
+decision = "ask_user"
+priority = 100
+modes = ["plan"]
+
+# Agents du kit : les sous-agents sont appelés par l'outil invoke_agent, avec leur nom en argument.
+[[rule]]
+toolName = "invoke_agent"
+argsPattern = "\"agent_name\":\\s*\"(relecteur|verificateur-us)\""
+decision = "ask_user"
+priority = 100
+modes = ["plan"]

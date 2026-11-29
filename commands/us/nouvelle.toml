@@ -1,4 +1,4 @@
-description = "Créer un fichier d'US au modèle à partir d'un texte collé depuis l'outil de spécification"
+description = "[Commande PAD] Créer un fichier d'US au modèle à partir d'un texte collé depuis l'outil de spécification"
 prompt = """
 Tu transformes une User Story copiée depuis l'outil de spécification en fichier local au modèle du
 projet. Active le skill user-stories.
@@ -17,6 +17,9 @@ Arguments : la feature (Fxx) puis le texte collé :
    égal » ?), rôles non précisés, cas d'erreur non décrits, règles non testables, source et
    version_source à renseigner, maquettes à ajouter.
 4. Montre le chemin proposé (<racine>/<Fxx-slug>/US-<NN>-<slug>.md) et le contenu complet.
-   N'écris qu'après accord. Ne remplace jamais un fichier existant : nom pris → propose un autre nom.
-5. Après écriture, propose d'ajouter l'US au tableau de la feature.md (après accord).
+   En Plan Mode : soumets ce contenu comme plan (exit_plan_mode), puis écris le fichier après
+   l'approbation dans la fenêtre. Ne demande jamais de quitter le Plan Mode pour aller plus vite.
+   Hors Plan Mode : n'écris qu'après accord. Ne remplace jamais un fichier existant : nom pris →
+   propose un autre nom.
+5. Après écriture, propose d'ajouter l'US au tableau de la feature.md (même règle d'approbation).
 """

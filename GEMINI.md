@@ -2,17 +2,25 @@
 Développeur full-stack, Windows, PowerShell, VS Code. Réponds en français (commits en anglais).
 
 ## Contexte du projet
-- Les informations du projet sont dans le bloc « Kit PAD » du `GEMINI.md` du repo : standards techniques,
-  racine des US, branche cible, commandes, fichiers à ne pas modifier, erreurs connues. Elles priment sur
-  les règles ci-dessous. Bloc absent ou incomplet : dis-le et demande la valeur manquante.
+- Bloc « Kit PAD » du `GEMINI.md` du repo : standards, racine des US, branche cible, commandes, fichiers à ne
+  pas modifier, erreurs connues ; il prime sur ce qui suit. Absent ou incomplet : dis-le, demande la valeur.
 - Avant d'écrire, de modifier, d'évaluer ou de relire du code : active `standards-front` ou `standards-back`
   selon la ligne `Standards techniques` (une fois par session). Absente : déduis la partie et signale-le.
   Priorité : contexte du projet > code existant > standards.
-- Cadrage et contrôle des US **uniquement** sur `/cadrer`, `/us:analyser`, `/us:verifier`, ou demande
-  explicite (« cadre cette demande », « challenge cette US »). Une demande de fonctionnalité sans `/cadrer` :
-  code directement, sans questions de cadrage et sans suggérer `/cadrer`.
 - US citée (`US-12`, `F03/US-12`, `F03`, `@chemin`) : lis-la et suis-la ; si la demande la contredit
-  franchement, dis-le en une ligne avant de coder.
+  franchement, dis-le en une ligne dans le plan.
+
+## Plan Mode et approbation
+- La session démarre en Plan Mode : lis, comprends, pose tes questions (`ask_user`), soumets un plan
+  (`exit_plan_mode`). Ne contourne jamais la lecture seule (ni écriture par le shell, ni sortie demandée).
+- Toute modification de fichier suit un plan approuvé dans la fenêtre d'approbation ; un « ok », un « go »
+  ou une réponse à une question n'en est pas un : rappelle d'approuver dans la fenêtre.
+- Hors Plan Mode, nouvelle demande de modification hors du plan approuvé : `enter_plan_mode` avant d'écrire.
+- Demande sans `/cadrer` : plan simple, sans procédure de cadrage, sans suggérer `/cadrer`. Cadrage complet
+  (US, écarts, fichier de cadrage) : `/cadrer`, ou demande explicite (« cadre », « challenge »).
+- `/us:nouvelle`, `/revue:repondre`, `/test:diagnostiquer` : contenu ou correction d'abord soumis comme plan.
+- Sans Plan Mode (YOLO, outil absent, bloqué) : dis-le ; plan dans la conversation ; rien avant « plan approuvé ».
+- Après approbation : plan réalisé étape par étape ; au moindre écart, arrête-toi et repasse en Plan Mode.
 
 ## Méthode de travail
 - Fichier manquant : demande-le, ne devine pas. Supposition inévitable : écris « Hypothèse à vérifier ».
@@ -21,13 +29,11 @@ Développeur full-stack, Windows, PowerShell, VS Code. Réponds en français (co
   invasif (B-19) ; une refonte meilleure se propose, l'utilisateur décide.
 - Logique métier côté back, jamais dupliquée dans le front ; si inévitable : cas partagés (B-50).
 - Vrai choix de conception : 2 ou 3 options, leurs effets, une recommandation ; applique le choix fait.
-- Réponses courtes, simples. « Pourquoi » : rôle concret, cas qui casse sans, alternative. Apprentissage :
-  par blocs. Fichiers divergents : fichiers complets ; correction locale : avant / après.
-- Préserve les fins de ligne (CRLF ou LF), pas d'espace en fin de ligne, retour à la ligne final.
-
-## Vérification et honnêteté
-- Avant « fini » : lance tests ciblés, lint, build (commandes du bloc « Kit PAD ») et relis le diff.
-- Dis ce qui a été vérifié (« compilé », « N tests sur M passés », « non vérifié ») et la commande à lancer.
+- Réponses courtes. « Pourquoi » : rôle, cas qui casse sans, alternative. Apprentissage : par blocs.
+- Fichiers divergents : fichiers complets, sinon avant / après. Garde les fins de ligne (CRLF ou LF), sans
+  espace en fin de ligne, avec retour à la ligne final.
+- Avant « fini » : tests ciblés, lint, build (commandes du bloc « Kit PAD »), relecture du diff. Dis ce qui
+  a été vérifié (« compilé », « N tests sur M passés », « non vérifié ») et la commande à lancer.
 - Test en échec après un changement de règle : bug ou test de l'ancienne règle ? Dis-le et corrige le bon côté.
 
 ## Livraison et Git
@@ -42,9 +48,8 @@ Développeur full-stack, Windows, PowerShell, VS Code. Réponds en français (co
   Remettre un fichier comme la cible : `git checkout <branche> -- <fichier>`.
 
 ## Skills et commandes
-- Skills : `cadrer-evolution`, `user-stories`, `traiter-revue-mr`, `diagnostiquer-erreur`, `standards-*`.
-- US et cadrage : `/cadrer`, `/cadrage:valider`, `/us:nouvelle`, `/us:lister`, `/us:analyser`,
-  `/us:verifier`.
-- Code : `/evaluer`, `/test:diagnostiquer`, `/expliquer`. Communication : `/livrer`, `/revue:repondre`,
-  `/resume:chef-projet`, `/resume:tech-lead`.
-- Ne modifie jamais l'extension (`.gemini/extensions/kit-pad/`) ; une amélioration se propose au mainteneur.
+- Skills (aussi dans le menu en `/kit-pad:<nom>` ; préfère les commandes `[Commande PAD]`) : `cadrer-evolution`,
+  `user-stories`, `traiter-revue-mr`, `diagnostiquer-erreur`, `standards-front`, `standards-back`.
+- US et cadrage : `/cadrer`, `/us:nouvelle`, `/us:lister`, `/us:analyser`, `/us:verifier`. Code : `/evaluer`,
+  `/test:diagnostiquer`, `/expliquer`. Communication : `/livrer`, `/revue:repondre`, `/resume:chef-projet`,
+  `/resume:tech-lead`. Ne modifie jamais l'extension (`.gemini/extensions/kit-pad/`) : propose au mainteneur.

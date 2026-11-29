@@ -1,4 +1,4 @@
-description = "Diagnostiquer une sortie de tests ou une erreur (pytest, ng build, traceback)"
+description = "[Commande PAD] Diagnostiquer une sortie de tests ou une erreur (pytest, ng build, traceback)"
 prompt = """
 Tu diagnostiques une erreur du projet courant. Applique la procédure du skill diagnostiquer-erreur (active-le)
 et consulte les erreurs connues du projet (rubrique « Erreurs connues » du bloc « Kit PAD » du GEMINI.md du repo).
@@ -12,6 +12,8 @@ Consignes :
   règle, dis explicitement s'il s'agit d'une régression ou d'un test qui encode l'ancienne règle.
 - Vérifie ton hypothèse dans le code avant de corriger ; demande les fichiers manquants.
 - Correctif minimal (avant / après) et commande de vérification. Dis ce qui a réellement été vérifié.
+- En Plan Mode : présente ce que tu vas corriger sous forme de plan, soumets-le avec exit_plan_mode, puis applique le correctif
+  après l'approbation dans la fenêtre. Ne demande jamais de quitter le Plan Mode pour aller plus vite.
 
 Format de sortie : Cause, Preuve (fichier:ligne ou extrait), Correctif, Vérification.
 """

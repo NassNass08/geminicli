@@ -1,7 +1,7 @@
 ---
 name: user-stories
 description: >-
-  Lire, retrouver, référencer ou contrôler les User Stories (US) locales du projet : résolution de
+  [Skill] Lire, retrouver, référencer ou contrôler les User Stories (US) locales du projet : résolution de
   "US-12", "F03/US-12", "F03" ou d'un chemin, lecture de la feature et des maquettes, statuts, contrôle
   des écarts entre une demande ou du code et les règles RG / critères CA d'une US. À utiliser pour
   "US", "user story", "feature", "Fxx", "US-xx", "spécification", "spec", "maquette", "mockup",

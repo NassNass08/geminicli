@@ -1,44 +1,49 @@
 ---
 id: CAD-<AAAA-MM-JJ>-<sujet>
-statut: en_cours          # en_cours | validé | réalisé | abandonné
+statut: validé            # validé (plan approuvé) | réalisé | abandonné
 us: []                    # ex. [F03/US-12]
 repos: [back, front]      # repos concernés par le plan
 date: <AAAA-MM-JJ>
+approuve_le: <AAAA-MM-JJ>
 ---
 
 # Cadrage — <sujet>
 
+# Partie A — Fonctionnel
+
 ## 1. Demande
 <La demande reformulée en une phrase.>
 
-## 2. US de référence et écarts
+## 2. Besoin métier compris
+<Qui, quoi, pourquoi, en langage métier.>
+
+## 3. US de référence et écarts
 US lues : <références, statut, copie_le>.
 
 | Règle (RG/CA) | Ce que dit l'US | Ce que demande le développeur | Écart | Décision |
 |---|---|---|---|---|
 
-## 3. Règles métier applicables
-- <RG de l'US ou du GEMINI.md du repo qui s'appliquent.>
+## 4. Règles métier et cas limites
+- <RG de l'US ou du GEMINI.md du repo qui s'appliquent ; cas limites (vide, zéro, doublon, droits).>
 
-## 4. Existant
-<Comment le code fonctionne aujourd'hui ; fichiers lus ; cadrages antérieurs pris en compte.>
-
-## 5. Impacts back
-<Fichiers, endpoints, droits, erreurs, migrations.>
-
-## 6. Impacts front
-<Fichiers, stores, composants, UX, maquettes.>
-
-## 7. Effets de bord et risques
-
-## 8. Fichiers non possédés touchés (à faire valider)
-
-## 9. Questions ouvertes
+## 5. Questions ouvertes
 - Bloquantes : <…>
 - Non bloquantes : <…>
 
-## 10. Décisions prises
-<Complété au fil des réponses ; daté.>
+# Partie B — Technique
+
+## 6. Existant
+<Comment le code fonctionne aujourd'hui (fichier:ligne) ; cadrages antérieurs pris en compte.>
+
+## 7. Impacts back
+<Fichiers, endpoints, droits, erreurs, migrations.>
+
+## 8. Impacts front
+<Fichiers, stores, composants, UX, maquettes.>
+
+## 9. Fichiers non possédés touchés (à faire valider)
+
+## 10. Effets de bord et risques
 
 ## 11. Plan par étapes
 <!-- Back puis front ; chaque étape vérifiable ; préfixe [back] ou [front] ; cocher au fil du dev. -->
@@ -46,4 +51,9 @@ US lues : <références, statut, copie_le>.
 
 ## 12. Tests et vérifications
 
-## 13. Hors périmètre
+# Partie C — Suivi
+
+## 13. Décisions prises
+<Décisions issues des questions et des écarts ; datées.>
+
+## 14. Hors périmètre

@@ -57,11 +57,13 @@ Une maquette donne **la forme** (disposition, composants, libellés, ordre des c
 la maquette se contredisent, **le texte prévaut** et l'écart est signalé.
 
 ## Cadrages
-Chaque cadrage complet est enregistré dans `<feature>/cadrages/` (modèle `_modeles/cadrage.md`) avec un
-statut `en_cours → validé → réalisé` (ou `abandonné`), créé par `/cadrer`. Ce sont les décisions durables du projet : Gemini
-les relit avant tout nouveau cadrage de la même feature.
+Un cadrage est un **plan approuvé** : `/cadrer` le prépare en Plan Mode (lecture seule), tu l'approuves
+dans la fenêtre d'approbation de Gemini CLI, puis Gemini l'enregistre dans `<feature>/cadrages/`
+(modèle `_modeles/cadrage.md` : partie fonctionnelle, partie technique, suivi). Statuts : `validé`
+(approuvé), `réalisé`, `abandonné`. Ce sont les décisions durables du projet : Gemini les relit avant tout
+nouveau cadrage de la même feature. Reprendre un cadrage : `/us:lister`, puis `/cadrer <chemin>`.
 
 ## Commandes utiles
-`/us:lister [Fxx]`, `/us:nouvelle`, `/us:analyser <US>`, `/us:verifier <références>`, `/cadrer <demande>`,
-`/cadrage:valider`. `/us:lister` montre aussi les cadrages en cours et validés, avec leur avancement.
+`/us:lister [Fxx]`, `/us:nouvelle`, `/us:analyser <US>`, `/us:verifier <références>`, `/cadrer <demande>`.
+`/us:lister` montre aussi les cadrages approuvés qui ont des étapes restantes.
 Le cadrage et le contrôle des écarts ne se font que sur commande (ou demande explicite).

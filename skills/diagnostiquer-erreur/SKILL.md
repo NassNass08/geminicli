@@ -1,7 +1,7 @@
 ---
 name: diagnostiquer-erreur
 description: >-
-  Diagnostiquer une erreur déjà survenue dans le back ou le front d'un projet : traceback, stack
+  [Skill] Diagnostiquer une erreur déjà survenue dans le back ou le front d'un projet : traceback, stack
   trace, test en échec (pytest, jest…), build en échec (ng build, tsc…), erreur HTTP 500/403/404/409/422,
   erreur de compilation, erreur de migration ou de base de données. À utiliser pour "erreur",
   "ça plante", "traceback", "stack trace", "test qui échoue", "pytest failed", "ng build failed",
@@ -31,6 +31,8 @@ description: >-
    le résultat exact. Sinon, écris « non vérifié » et donne la commande.
 
 ## Règles
+- En Plan Mode : soumets le correctif comme plan (`exit_plan_mode`) et n'écris qu'après l'approbation dans la
+  fenêtre. Ne demande jamais de quitter le Plan Mode pour aller plus vite.
 - Ne corrige pas à l'aveugle : une hypothèse non vérifiée est présentée comme hypothèse.
 - Test en échec après un changement de règle : dis explicitement s'il s'agit d'une régression ou
   d'un test obsolète, et corrige le bon côté (le code ou le test).

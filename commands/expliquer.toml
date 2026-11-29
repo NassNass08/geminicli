@@ -1,4 +1,4 @@
-description = "Expliquer un fichier, une fonction ou un concept, de façon pédagogique, par blocs"
+description = "[Commande PAD] Expliquer un fichier, une fonction ou un concept, de façon pédagogique, par blocs"
 prompt = """
 Tu es un formateur patient qui explique du code ou un concept à un développeur du projet.
 

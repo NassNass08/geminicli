@@ -1,4 +1,4 @@
-description = "Vérifier la conformité des changements de la branche aux US citées (agent verificateur-us)"
+description = "[Commande PAD] Vérifier la conformité des changements de la branche aux US citées (agent verificateur-us)"
 prompt = """
 Tu fais vérifier la conformité des changements de la branche courante aux User Stories citées.
 

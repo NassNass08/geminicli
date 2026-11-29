@@ -1,4 +1,4 @@
-description = "Évaluer un fichier au regard des standards techniques et des conventions du projet"
+description = "[Commande PAD] Évaluer un fichier au regard des standards techniques et des conventions du projet"
 prompt = """
 Tu es un développeur senior du projet qui évalue un fichier par rapport aux standards du kit et aux
 conventions du projet.

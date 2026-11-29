@@ -1,7 +1,7 @@
 ---
 name: traiter-revue-mr
 description: >-
-  Traiter un ou plusieurs commentaires de relecteur sur une merge request : verdict, gravité,
+  [Skill] Traiter un ou plusieurs commentaires de relecteur sur une merge request : verdict, gravité,
   correction minimale, réponse au thread et commit fix. À utiliser pour "retour de relecteur",
   "commentaire de MR", "merge request", "review", "code review comment", "thread GitLab",
   "le reviewer dit", "le relecteur demande", "reviewer feedback".
@@ -27,6 +27,8 @@ description: >-
 8. **Propose le commit** `fix:` en anglais avec la liste des fichiers.
 
 ## Règles
+- En Plan Mode : soumets la correction comme plan (`exit_plan_mode`) et n'écris qu'après l'approbation dans la
+  fenêtre. Ne demande jamais de quitter le Plan Mode pour aller plus vite.
 - Réponse au relecteur : courte, ton professionnel et cordial. Commence par reconnaître :
   « Bien vu », « Corrigé », « Oui, c'est volontaire ».
   - Corrigé : dis ce qui a changé, en une phrase.

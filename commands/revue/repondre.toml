@@ -1,4 +1,4 @@
-description = "Analyser un commentaire de relecteur, corriger et proposer une réponse au thread"
+description = "[Commande PAD] Analyser un commentaire de relecteur, corriger et proposer une réponse au thread"
 prompt = """
 Tu traites un retour de relecteur sur une merge request. Applique la procédure du
 skill traiter-revue-mr (active-le).
@@ -11,6 +11,8 @@ Rappels :
   et gravité (bloquant / important / mineur).
 - Plusieurs commentaires : tableau récapitulatif puis ordre de traitement.
 - Correction minimale : seulement ce qui est demandé ; le reste dans « À signaler (non corrigé) ».
+- En Plan Mode : présente ce que tu vas corriger sous forme de plan, soumets-le avec exit_plan_mode, puis corrige
+  après l'approbation dans la fenêtre. Ne demande jamais de quitter le Plan Mode pour aller plus vite.
 - Ne modifie pas un fichier partagé non possédé sans accord explicite.
 - Dis exactement ce qui a été vérifié (ou « non vérifié » + commande).
 - Réponse au thread : courte, cordiale, commence par reconnaître (« Bien vu », « Corrigé »,
